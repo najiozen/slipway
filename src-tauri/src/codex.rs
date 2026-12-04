@@ -167,6 +167,7 @@ struct OutputFiles { dir: PathBuf, schema: Option<PathBuf>, last: PathBuf }
 impl OutputFiles {
     fn new(schema: Option<&str>) -> Result<Self, String> {
         let dir = std::env::temp_dir().join(format!("slipway-codex-{}", uuid::Uuid::new_v4()));
+        #[cfg_attr(not(unix), allow(unused_mut))]
         let mut builder = fs::DirBuilder::new();
         #[cfg(unix)]
         { use std::os::unix::fs::DirBuilderExt; builder.mode(0o700); }

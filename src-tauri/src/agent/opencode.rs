@@ -158,6 +158,7 @@ impl super::AgentBackend for OpencodeBackend {
 mod tests {
     use super::*;
     use crate::agent::AgentBackend;
+    #[cfg(unix)]
     use std::sync::atomic::{AtomicBool, Ordering};
     use tokio::time::Duration;
 

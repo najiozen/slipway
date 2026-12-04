@@ -1,6 +1,8 @@
 //! CLI süreçleri için ortak ortam, süreç ağacı ve test yığını temizliği.
 use crate::model::Config;
-use crate::rules::{claude_stack_project, detect_node_bin, kill_plan, parse_ps_rows, proc_id, signal_target_ok, tree_ids, KillPlan, ProcId, ProcRow};
+use crate::rules::{claude_stack_project, detect_node_bin, kill_plan, parse_ps_rows, proc_id, tree_ids, KillPlan, ProcId, ProcRow};
+#[cfg(unix)]
+use crate::rules::signal_target_ok;
 use std::{collections::HashSet, path::{Path, PathBuf}, process::Stdio};
 use tokio::{process::Command, time::{sleep, timeout, Duration}};
 
