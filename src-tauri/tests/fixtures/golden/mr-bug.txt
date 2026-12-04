@@ -1,0 +1,51 @@
+## Ne yapıldı
+
+Boş katalog açılırken kullanıcıya açıklayıcı hata gösterilir.
+`open_catalog` boş veriyi denetler.
+
+YouTrack: https://youtrack.example.test/issue/ABC-101
+
+## Kabul ölçütleri
+
+| # | Ölçüt | Durum | Kanıt |
+|---|---|---|---|
+| 1 | Boş veri / açıklayıcı hata verir | karşılandı | `empty_catalog` testi geçti. Yetkisiz istek de denetlendi. |
+
+## Test kanıtı
+
+- Uygulamanın CI eşdeğeri koşumu (local-1, 2026-11-20T09:04:00Z):
+  - frontend-types: tsc: 0 errors
+  - frontend-test: 4 passed
+  - backend-unit: 24 passed, 1 skipped in 2.40s
+  - frontend-lint: 0 errors
+- Önceden düşen / kararsız: yok
+- Oturum içinde koşulanlar:
+  - `cd frontend && npx vitest run src/features/catalog` → Test Files  1 passed (1) · Tests  4 passed (4)
+- [x] Yeni/değişen davranış için test eklendi
+- [x] Kritik yol ise KIRMIZI-KANIT uygulandı
+- [x] `python -m pytest tests -o addopts="" -q` özet satırı:
+
+```
+24 passed, 1 skipped in 2.40s
+```
+
+## Kırmızı kanıt
+
+`empty_catalog` düzeltme kapalıyken düştü; geri açılınca 4 test geçti.
+
+## Not
+
+- Hedef dal: `main`
+- Migration yok
+- Mıknatıs dosya: dokunulmadı
+- Diff boyutu: 87 satır
+- Yeni env değişkeni: yok
+- Kapsam dışı: yok
+- Boş veri davranışı API sözleşmesiyle eşitlendi.
+
+## Hassas alan beyanı
+
+- [ ] Migration VAR → numara teknik liderden alındı: `___`
+- [ ] Mıknatıs dosyaya dokunuldu → gerekçe: -
+- [ ] Yeni env değişkeni → `Settings` sınıfı + `.env.example` güncellendi
+- [ ] Prompt metnine dokunuldu → şablon tripwire testleri koşuldu

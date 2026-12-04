@@ -1,0 +1,3 @@
+{"type":"step_start","timestamp":1764064800000,"sessionID":"ses_9e8d7c6b5a4fSlipwayLimit","part":{"id":"prt_a1","sessionID":"ses_9e8d7c6b5a4fSlipwayLimit","messageID":"msg_a1","type":"step-start","snapshot":"4b825dc"}}
+{"type":"retry","timestamp":1764064800500,"sessionID":"ses_9e8d7c6b5a4fSlipwayLimit","messageID":"msg_a1","attempt":1,"nextRetryAt":1764064802500,"error":{"type":"api","message":"429 Too Many Requests"}}
+{"type":"error","timestamp":1764064803000,"sessionID":"ses_9e8d7c6b5a4fSlipwayLimit","error":{"type":"unknown","message":"Rate limit reached for requests. Please try again later. (429)"}}

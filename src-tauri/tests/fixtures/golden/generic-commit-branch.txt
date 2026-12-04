@@ -1,0 +1,36 @@
+# commit_title_valid
+true	"feat(catalog): share product link"
+true	"fix: handle empty data"
+true	"feat(api)!: drop v1 endpoint"
+true	"chore(deps): bump regex"
+true	"feat(catalog): share product link (ABC-201)"
+false	"Feat(catalog): share"
+false	"feat(Catalog): x share"
+false	"feat(catalog): ab"
+false	"fix(catalog): Claude output kept"
+false	"update stuff"
+# fallback_commit_title
+["Bug","Empty catalog opens.","catalog"] => "fix(catalog): Empty catalog opens"
+["Feature","Share product link",""] => "feat(general): Share product link"
+["Task","Tidy imports","core"] => "feat(core): Tidy imports"
+# scope_guess
+[] => "general"
+["src/catalog/view.ts","src/catalog/model.ts","README.md"] => "src"
+["backend/app/modules/catalog/service.py"] => "backend"
+["docs/a.md"] => "docs"
+# commit_message
+fix(catalog): show error for empty catalog
+
+Empty catalogs crashed the viewer.
+
+CI fix round 1.
+
+Refs ABC-201.
+# branch_prefix
+Bug => fix
+Feature => feature
+Task => feature
+# disabled features
+migration=false decisions=false bench=false checks=false magnet_stop=[] deny_extra=[]
+is_new_migration(backend/alembic/versions/100_x.py)=false
+bench_needed(backend/app/x.py)=false

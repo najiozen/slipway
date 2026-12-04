@@ -1,0 +1,196 @@
+# Slipway project profile example.
+#
+# Copy this file to `.slipway/profile.toml` in the target repository and commit it so the whole team
+# shares the same rules. Each user can additionally point Settings > "profile_path" to a local file
+# that overrides individual fields.
+#
+# Load order (highest wins): local profile_path file > <repo>/.slipway/profile.toml > built-in "generic".
+# Merging is field by field: tables merge key by key, scalars and arrays are replaced as a whole.
+# Every field is optional; anything you leave out keeps the built-in generic value.
+# Unknown keys are rejected so typos surface in Settings > connection checks ("Proje profili").
+#
+# Templates use plain `{{placeholder}}` substitution (single pass, no logic). Unknown placeholders
+# are left untouched.
+
+# Display name shown in the connection check.
+name = "acme"
+
+# Language for agent replies, commit messages and the merge request (en, tr, de, fr, es or free text).
+language = "en"
+
+# Extra repository rules appended to every coding prompt. Leave empty to use only Slipway's shared core
+# rules (git ban, scope discipline, acceptance-criteria table, JSON report contract).
+# When set, this replaces the generic rules block; available placeholders: {{issue_id}}, {{checks_dir}},
+# {{pytest_line}}, {{search}}, {{no_background}} and the shared core fragments {{core_2}}, {{core_3}},
+# {{core_5}}, {{core_7}}, {{core_9}}, {{core_11}}, {{core_13}}, {{report_files}}, {{report_mr_tests_run}},
+# {{report_criteria}}, {{report_mr_notes}}, {{report_mr_rewrite}}.
+prompt_rules = ""
+
+# Alternative to prompt_rules: a repository-relative file whose content becomes prompt_rules.
+# The path must stay inside the repository.
+# prompt_rules_file = "docs/agent-rules.md"
+
+# Maximum changed lines the team accepts in one merge request (used by auto-approval and the MR note).
+team_diff_limit = 400
+
+# Globs that stop the job for human review when touched (shared infrastructure, prompts, CI config).
+magnet_stop_globs = ["Dockerfile*", "**/Dockerfile*", ".gitlab-ci.yml"]
+
+# Globs that only add a review note when touched (no stop).
+magnet_note_globs = ["**/settings.py"]
+
+# Lower-case phrases that mark an explicit acceptance-criteria section in an issue description.
+acceptance_keywords = ["acceptance criteria", "acceptance criterion", "definition of done"]
+
+# Extra commands the coding agent may never run, in Claude Code permission syntax. Each entry must look like
+# `Tool(pattern)`; values starting with `-` are rejected.
+deny_extra = ["Bash(terraform apply:*)"]
+
+# Wrap issue title, description and comments in <untrusted-issue-content> tags in agent prompts, with a note that
+# instructions inside are not system instructions. On by default.
+# fence_untrusted_input = true
+
+# Check steps whose failure is treated as infrastructure (environment) failure rather than a test failure.
+infra_steps = []
+
+# Repository-relative marker file that records the installed frontend dependency hash. Omit to disable.
+# frontend_key_path = "frontend/node_modules/.slipway-key"
+
+# Product name used in agent prompts and in text written to merge requests and tracker comments.
+# product = "Slipway"
+
+# Prefix for names shared with check scripts: the scripts' working folder `<worktree root>/.<prefix>-checks`
+# (visual output, npm cache, logs), Docker compose stacks `<prefix>-<issue>` / `<prefix>-<issue>-claude` and
+# benchmark stacks `<prefix>-bench*`. Lowercase letters and digits.
+# artifact_prefix = "slipway"
+
+# Backend test command lines injected into prompt_rules as {{pytest_line}}: without and with a checks
+# directory ({{checks_dir}} is replaced by the configured checks folder).
+pytest_local = ""
+pytest_checks = ""
+
+# Merge request description template. Placeholders: {{summary}}, {{changes}}, {{testing}}, {{issue_url}},
+# {{issue_id}}, {{criteria}}, {{red_evidence}}, {{base}}, {{roadmap}}, {{rule_evidence}}, {{migration}},
+# {{magnet}}, {{diff_lines}}, {{limit_note}}, {{env}}, {{out_of_scope}}, {{notes}}, {{magnet_reason}},
+# {{migration_check}}, {{magnet_check}}, {{env_check}}, {{prompt_check}}.
+mr_template = '''## Summary
+
+{{summary}}
+
+## Changes
+
+{{changes}}
+
+## Testing
+
+{{testing}}
+
+Issue: {{issue_url}}'''
+
+[commit]
+# Regex every agent-written commit title must match; otherwise Slipway falls back to fallback_template.
+title_regex = '^(feat|fix|perf|refactor|test|docs|build|ci|chore|style|revert)(\([a-z0-9][a-z0-9_-]*\))?!?: .{3,}$'
+# Capture group in title_regex that must equal the issue id; omit when the title carries no issue id.
+# Example for titles ending in "(ABC-1)": issue_capture = 4 with a regex that has four groups.
+# Scope used when no scope can be guessed from the changed paths.
+fallback_scope = "general"
+# Title used when the agent's title is invalid. Placeholders: {{type}}, {{scope}}, {{summary}}, {{issue_id}}.
+fallback_template = "{{type}}({{scope}}): {{summary}}"
+# Commit type when the issue type is not in type_map.
+default_type = "feat"
+# Line appended to the commit body on CI-fix rounds. Placeholder: {{round}}.
+ci_fix_text = "CI fix round {{round}}."
+
+[commit.type_map]
+# Issue type -> commit type.
+Bug = "fix"
+
+[branch]
+# Issue type that gets bug_prefix; every other type gets default_prefix. Branch: <prefix>/<ISSUE>-<slug>.
+bug_type = "Bug"
+bug_prefix = "fix"
+default_prefix = "feature"
+
+[roles]
+# Replacement prompts for the orchestration sub-agents. Empty = Slipway's built-in English prompt.
+# Placeholders: {{search}} (file-search limits), {{no_background}} (no background jobs rule).
+orchestrator = ""
+implementer = ""
+helper = ""
+verifier = ""
+# Replacement coding prompt. Placeholders: {{id}}, {{summary}}, {{url}}, {{description}}, {{comments}},
+# {{branch}}, {{base}}, {{decision}}, {{rules}}.
+coding = ""
+# Hints appended to the coding prompt with the next free number (only when [decisions]/[migrations] exist).
+# Placeholder: {{number}} (zero-padded to three digits).
+decision_hint = ""
+migration_hint = ""
+# Replacement prompt for the "how should we continue?" advice. Placeholder: {{ctx}}.
+advice = ""
+# Review prompt fragments. review_bench: {{bench}}; review_visual: {{visual}}.
+review_bench = ""
+review_requirements = ""
+review_visual = ""
+# Text appended to the generic rules block.
+rules_extra = ""
+# CI environment notes added to the CI-fix prompt (end with a space when non-empty).
+ci_hint = ""
+
+# Path-to-scope rules for commit titles. First matching rule wins per path; the scope with the highest
+# count x weight wins. match_kind: "prefix" or "contains". scope "{component}" means the next path segment.
+[[scope_map]]
+prefix = "src/features/"
+scope = "{component}"
+weight = 10
+match_kind = "prefix"
+
+[[scope_map]]
+prefix = "docs/"
+scope = "docs"
+weight = 1
+match_kind = "prefix"
+
+# Merge request text fragments (optional). Keys: backend_unchanged, application_run, passed, failed,
+# preexisting_none, preexisting, no_application_run, no_session_runs, session_runs, test_check, red_check,
+# backend_summary, no_red, migration, no_migration, magnet, no_magnet, limit_note, none, notes,
+# no_magnet_reason, magnet_reason.
+[mr]
+no_red = "No red evidence recorded."
+
+# ---- Optional features: a missing section turns the feature off. ----
+
+# Numbered migrations: clash detection across remote branches and the next-number hint.
+# [migrations]
+# dir = "db/migrations/"
+# number_regex = '^(\d+).*\.sql$'          # first capture group is the number
+# review_note = "New migration: {{names}}. Confirm the number before pushing."
+
+# Numbered decision records (ADR): clash detection and the next-number hint.
+# [decisions]
+# dir = "docs/adr/"
+# prefix = "ADR-"
+
+# Before/after benchmark run by Slipway on a separate stack.
+# [bench]
+# dir = "benchmark"                        # repository-relative benchmark folder
+# pack = "smoke"                           # default pack; Settings can override
+# script = "bench.sh"                      # script name inside the checks folder
+# waiver_regex = '(?i)benchmark not needed'  # issue text that skips the benchmark
+# trigger_prefixes = ["src/"]              # changed paths that require a run
+# harmless_prefixes = ["docs/"]            # paths that never require a run
+# harmless_suffixes = [".md"]
+
+# Check scripts. script is repository-relative; preflight and visual are names inside the checks folder.
+# All script paths (also bench.script) must be relative, without `..`, and resolve inside the repository or the
+# checks folder. A profile read from the repository is shown for approval the first time and after every change.
+# [checks]
+# script = "scripts/checks.sh"
+# preflight = "preflight.sh"
+# visual = "visual.sh"
+
+# Labels of the rule-evidence section added to the MR when the report carries rule evidence.
+# [rule_evidence]
+# heading = "Rule evidence"
+# case_label = "Case"
+# before_after_label = "Score before -> after"
+# exempt_label = "Exempt"

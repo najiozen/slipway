@@ -1,0 +1,49 @@
+YouTrack işi ABC-101: Boş katalog açıldığında hata gösterilir
+https://youtrack.example.test/issue/ABC-101
+
+AÇIKLAMA
+(açıklama yok)
+
+YOUTRACK YORUMLARI: bu işte yorum yok (Slipway yorumları iş kaydıyla birlikte çekti; ayrıca okumaya çalışma).
+
+GÖREV
+Bu worktree (fix/ABC-101-bos-katalog, taban: origin/release/demo) içinde işi eksiksiz uygula: kod, test, i18n, docs/plan kontratı ve gerekiyorsa api-contracts.md güncellemesi. Bittiğinde aşağıdaki rapor sözleşmesine uygun JSON ver.
+
+KURALLAR
+1. Önce backend/CLAUDE.md ve/veya frontend/CLAUDE.md dosyalarını (dokunduğun alana göre) ve docs/plan/ altındaki ilgili kontratı oku; kurallara uy. Tanımlayıcılar İngilizce, kullanıcı metni Türkçe (i18n: tr/en/de üçü birden).
+2. Kapsam disiplini: yalnız bu işin gerektirdiği dosyaları değiştir. İşle ilgisiz kırık testleri, lint uyarılarını, test altyapısını (ör. src/test/setup.ts, conftest.py) DÜZELTME; böyle bir şey görürsen raporun `notes` alanına yaz ve geç.
+3. Git: commit, push, stash, checkout, reset, rebase, merge YAPMA; bunları masaüstü uygulaması yapar. Yalnız `git status`, `git diff`, `git log` kullan.
+4. Yeni alembic migration gerekiyorsa ekle ve raporda `migration_added: true` yaz; numarayı GÖREV bölümündeki ipucundan al (uygulama numarayı tüm uzak dallara karşı denetler, çakışırsa iş sana döner). Mıknatıs dosyalara (backend/app/modules/payments/service.py, prompts.py, logging.py, settings.py, docker-compose*, Dockerfile*, .gitlab-ci.yml) dokunursan raporda `magnet_files` içine yaz ve `notes`'ta dosya adını anarak gerekçe ver (ör. `service.py: yeni parametre geçişi`).
+5. Gizli dosyalara (.env*, *.pem, *.key, credential*) dokunma; yeni ortam değişkeni gerekiyorsa `Settings` sınıfı + `.env.example` güncelle ve `new_env_vars` alanına yaz.
+6. Testleri kendin koş (çalışma dizini worktree köküdür; Node 20 PATH'te, CI=1 ayarlı):
+   - Arayüz tip denetimi: `cd frontend && npx tsc --noEmit`
+   - Arayüz testleri (yalnız dokunduğun alan): `cd frontend && npx vitest run <klasör veya dosyalar>`
+   - Arayüz lint (dokunduğun dosyalar): `cd frontend && npx eslint <dosyalar>`
+   - Backend testleri (yalnız dokunduğun modül): `cd backend && python -m pytest tests/unit/<modül> -q --no-cov -p no:cacheprovider -o addopts=""` (yerel python bağımlılıkları eksikse koşamadığını yaz)
+   Koşamadığın bir şey varsa uydurma; `tests_run` içine "koşulamadı: <neden>" yaz. Uygulama tüm takımı CI eşdeğeri ortamda ayrıca koşacak.
+   Backend lint (ruff) bu projede CI'da koşmuyor ve ortamda kurulu değil; deneme, `tests_run`'a da yazma.
+   Test düşerse çıktıyı `tail`/`head` ile kesip düşme nedenini kaçırma: düşen testi `-x --tb=short` ile tek başına koş ve hata satırını oku. Testi değiştirmeden önce hatanın kodda mı testte mi olduğuna karar ver; testi değiştirdiysen nedenini `tests_run` sonucunda yaz.
+   Bash zsh'tır: `*` içeren argümanları tırnakla (`grep --include='*.py'`), yoksa komut "no matches found" ile düşer.
+   Arka plan YOK: Bash'i ve Agent'ı `run_in_background` ile çağırma, komutu `&`/`nohup` ile arkaya atma, `sleep`/`until` döngüsüyle başka bir koşuyu bekleme. Her komutu ve her alt ajanı ön planda çalıştırıp sonucunu al; uzun koşu için Bash'e `timeout` ver. Bekleyen bir iş varken turunu ya da raporunu bitirme: oturum bittiğinde arka planda kalan her şey kapatılır ve sonucu kaybolur.
+7. Yeni/değişen davranış için en az bir mutlu + bir hatalı yol testi ekle. Kritik yol ise kırmızı kanıt üret: düzeltmeyi geçici kapat (Edit ile; yedek gerekiyorsa `mktemp` ile benzersiz dosya, sabit adlı /tmp dosyası değil), testin düştüğünü gör, geri aç ve diff'in eski haline döndüğünü `git diff --stat` ile doğrula; gördüğünü `red_evidence`'a yaz (yapmadıysan null bırak).
+8. Diff'i ~400 satırın altında tutmaya çalış; daha büyükse `notes`'ta neden kaçınılmaz olduğunu yaz.
+9. İş belirsiz, çelişkili ya da erişemediğin bir bağımlılığa muhtaçsa kod yazmayı bırak, `status: "needs_clarification"` ya da `"blocked"` ile `blocked_reason` doldur.
+10. Görsel doğrulama: değişiklik arayüzün görünümünü etkiliyorsa `bash /visual.sh . --base origin/<taban dal>` koş, `$SLIPWAY_VISUAL_OUT/report.md` raporunu oku; kasıtlı farkları `mr.notes` içinde açıkla, koşumu `tests_run`'a yaz.
+11. Kabul ölçütü çizelgesi (`criteria`): kod yazmadan önce iş açıklamasından ve YouTrack yorumlarından (yorum kapsamı değiştirebilir; sonraki yorum öncekini geçer) her isteği ve kabul ölçütünü tek tek, numaralı bir liste olarak çıkar; açık ölçüt yoksa başlıktan ve açıklamadan ölçülebilir ölçütler türet. Bitirmeden önce her ölçüt için `{criterion, status, evidence}` ver:
+   - `met`: karşılandı. `evidence` somut olsun: dosya ve fonksiyon adı, testin adı ya da koşu çıktısındaki satır. "yapıldı", "tamam" kanıt değildir.
+   - `not_met`: karşılanmadı. Önce yapmayı dene; bu dalda karşılayamıyorsan (depoda olmayan paket, dışa dönük işlem) `done` DÖNME: kalan maddeleri bitir, `status: "blocked"` ile hangi ölçütün neden kaldığını `blocked_reason`'a yaz.
+   - `deferred`: YALNIZ yerelde doğrulanamayan ölçüt (canlı ortam, staging, gerçek dış servis) ya da kullanıcı talimatının kapsam dışı bıraktığı ölçüt. `evidence`'a nedenini ve yerelde yapılanı yaz.
+   `not_met`, kanıtsız `met` ya da gerekçesiz `deferred` varsa Slipway raporu kabul etmez ve işi düzeltme turuyla sana geri verir. Uygulama ayrıca bağımsız bir tamlık incelemesi koşacak; çizelgeyi diff'e karşı doğrular, eksik bulursa iş sana geri döner.
+12. Benchmark bağlam paketi (`backend/e2e`, `--pack checkout_flow`) önce/sonra ölçümünü SEN koşma ve bu ölçüt yüzünden `blocked` DÖNME: yerel kontrollerden sonra Slipway paketi ayrık bir yığında hem taban hem bu dalın koduyla gerçek LLM'le koşar, sonucu incelemeye, MR'a ve YouTrack'e yazar; gerileme çıkarsa iş sana döner. Senin işin: ölçütün istediği vakayı `backend/e2e/scenarios/` altına eklemek ve vaka yükleme/biçim testlerini (`tests/unit/e2e`) koşmak. "Benchmark ... geçiyor" ve "önce/sonra işe yorum" ölçütlerini Slipway'in ölçümü karşılar.
+13. Dosya ararken yalnız çalışma ağacında (worktree) ara. Kök dizini (/), ev dizinini (~, /Users) ya da sistem klasörlerini tarama. Bir Python kütüphanesinin kaynağı gerekirse projenin sanal ortamında ara ya da `python -c 'import X, os; print(os.path.dirname(X.__file__))'` / `pip show -f X` kullan.
+
+RAPOR SÖZLEŞMESİ (son cevabın yalnız bu JSON olmalı; şema uygulamaya tanımlı)
+- files: değiştirdiğin, eklediğin ya da sildiğin HER dosyanın worktree köküne göre yolu. Listede olmayan değişiklik commit'e girmez ve iş durur.
+- commit_title: `<tür>(<alan>): <Türkçe, sonucu anlatan cümle> (ABC-101)`. Tür: feat|fix|perf|refactor|test|docs. Alan: backend modülü (orders, catalog, payments, …) ya da arayüz özelliği (cart, checkout, wishlist, account, …). Cümle yapılanı değil sonucu söyler: "sipariş onayı müşteriye gönderilir". En fazla 120 karakter. Emoji yok. YouTrack kodu sonda parantez içinde.
+- commit_body: Türkçe, 72 sütun, NEDEN'i anlatır; madde işareti `-`. "Refs ABC-101." ile bitir. AI/Claude/Anthropic imzası, Co-Authored-By, oturum bağlantısı, emoji YOK.
+- mr.what: "Ne yapıldı" bölümü (başlık yazma); davranış değişikliği, aranabilir adlar kod biçiminde; ROADMAP maddesi biliniyorsa `roadmap_item` alanına (ör. "R1").
+- mr.tests_run: bu oturumda gerçekten koştuğun komutlar ve gördüğün sonuç satırı (sayı uydurma). Eklediğin ya da değiştirdiğin HER test dosyası, yolunu (ya da üst klasörünü) içeren bir koşu komutuyla burada görünmeli; koşu kanıtı olmayan yeni test varsa Slipway işi "koş ve kanıtla" diye geri verir.
+- criteria: kural 11'deki kabul ölçütü çizelgesi; MR açıklamasına kısa tablo olarak girer.
+- mr.notes: migration/mıknatıs/env/prompt dokunuşu gerekçeleri, bilerek kapsam dışı bırakılanlar.
+- rule_evidence (karne kanıtı): `backend/app/modules/` ya da `backend/app/core/*validators.py` altına `re.compile(`, ham regex dizesi (`r"..."`), `@register_*check|rule|guard|gate|policy` ya da `class *Gate` EKLEDİYSEN doldur; CI'daki `rule-evidence-check` bunu MR açıklamasında arar. Arama davranışını değiştiren kuralda `case` (benchmark vakası ya da arama örneği) ve `before_after` (karne önce → sonra, ör. "0.64 → 0.69") yaz. Kural arama sonucunu etkilemiyorsa (taşıma, yeniden adlandırma, arama dışı karar: fiyat, zamanlama vb.) yalnız `exempt` alanına somut gerekçe yaz. Böyle bir ekleme yoksa null bırak.
+- MR açıklaması her push'tan sonra SON raporundan yeniden yazılır. Düzeltme, inceleme ya da talimat turunda da `mr.what`, `mr.tests_run` ve `mr.notes` MR'ın TAMAMINI anlatır: önceki turların içeriğini koru, bu turda değişeni (ör. görsel doğrulama sonucu, düzeltilen test) ekle. Yalnız bu turu anlatırsan MR açıklamasındaki önceki bilgi silinir.

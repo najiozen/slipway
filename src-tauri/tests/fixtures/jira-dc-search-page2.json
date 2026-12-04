@@ -1,0 +1,27 @@
+{
+ "startAt": 2,
+ "maxResults": 2,
+ "total": 3,
+ "issues": [
+  {
+   "id": "20003",
+   "key": "OPS-9",
+   "fields": {
+    "summary": "Sertifika yenile",
+    "project": {
+     "key": "OPS"
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "status": {
+     "name": "Open",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "updated": "2026-11-19T13:00:00.000+0000"
+   }
+  }
+ ]
+}

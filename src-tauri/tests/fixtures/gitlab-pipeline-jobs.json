@@ -1,0 +1,156 @@
+[
+  {
+    "id": 501,
+    "name": "backend-unit",
+    "status": "failed",
+    "stage": "test",
+    "allow_failure": false,
+    "web_url": "https://gitlab.example.test/demo/app/-/jobs/501",
+    "failure_reason": "script_failure",
+    "pipeline": {
+      "id": 410,
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "failed"
+    }
+  },
+  {
+    "id": 502,
+    "name": "frontend-check",
+    "status": "failed",
+    "stage": "test",
+    "allow_failure": false,
+    "web_url": "https://gitlab.example.test/demo/app/-/jobs/502",
+    "failure_reason": "runner_system_failure",
+    "pipeline": {
+      "id": 410,
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "failed"
+    }
+  },
+  {
+    "id": 503,
+    "name": "optional-audit",
+    "status": "failed",
+    "stage": "test",
+    "allow_failure": true,
+    "web_url": "https://gitlab.example.test/demo/app/-/jobs/503",
+    "failure_reason": "script_failure",
+    "pipeline": {
+      "id": 410,
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "failed"
+    }
+  },
+  {
+    "id": 504,
+    "name": "format",
+    "status": "success",
+    "stage": "test",
+    "allow_failure": false,
+    "web_url": "https://gitlab.example.test/demo/app/-/jobs/504",
+    "failure_reason": null,
+    "pipeline": {
+      "id": 410,
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "failed"
+    }
+  },
+  {
+    "id": 505,
+    "name": "deploy-preview",
+    "status": "manual",
+    "stage": "test",
+    "allow_failure": false,
+    "web_url": "https://gitlab.example.test/demo/app/-/jobs/505",
+    "failure_reason": null,
+    "pipeline": {
+      "id": 410,
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "failed"
+    }
+  },
+  {
+    "id": 506,
+    "name": "integration",
+    "status": "failed",
+    "stage": "test",
+    "allow_failure": false,
+    "web_url": "https://gitlab.example.test/demo/app/-/jobs/506",
+    "failure_reason": null,
+    "pipeline": {
+      "id": 410,
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "failed"
+    }
+  },
+  {
+    "id": 507,
+    "name": "package",
+    "status": "canceled",
+    "stage": "test",
+    "allow_failure": false,
+    "web_url": "https://gitlab.example.test/demo/app/-/jobs/507",
+    "failure_reason": null,
+    "pipeline": {
+      "id": 410,
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "failed"
+    }
+  },
+  {
+    "id": 508,
+    "name": "contract-check",
+    "status": "failed",
+    "stage": "test",
+    "allow_failure": false,
+    "web_url": "https://gitlab.example.test/demo/app/-/jobs/508",
+    "failure_reason": "",
+    "pipeline": {
+      "id": 410,
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "failed"
+    }
+  },
+  {
+    "id": 509,
+    "name": "benchmark",
+    "status": "running",
+    "stage": "test",
+    "allow_failure": false,
+    "web_url": "https://gitlab.example.test/demo/app/-/jobs/509",
+    "failure_reason": null,
+    "pipeline": {
+      "id": 410,
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "failed"
+    }
+  },
+  {
+    "id": 510,
+    "name": "docs",
+    "status": "skipped",
+    "stage": "test",
+    "allow_failure": false,
+    "web_url": "https://gitlab.example.test/demo/app/-/jobs/510",
+    "failure_reason": null,
+    "pipeline": {
+      "id": 410,
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "failed"
+    }
+  },
+  {
+    "id": 511,
+    "name": "queued-check",
+    "status": "pending",
+    "stage": "test",
+    "allow_failure": false,
+    "web_url": "https://gitlab.example.test/demo/app/-/jobs/511",
+    "failure_reason": null,
+    "pipeline": {
+      "id": 410,
+      "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "failed"
+    }
+  }
+]

@@ -1,0 +1,268 @@
+mr_template = '''{{rule_evidence}}## Ne yapıldı
+
+{{summary}}{{roadmap}}
+
+YouTrack: {{issue_url}}
+
+{{criteria}}## Test kanıtı
+
+{{testing}}
+## Kırmızı kanıt
+
+{{red_evidence}}
+
+## Not
+
+- Hedef dal: `{{base}}`
+{{migration}}{{magnet}}- Diff boyutu: {{diff_lines}} satır{{limit_note}}
+- Yeni env değişkeni: {{env}}
+- Kapsam dışı: {{out_of_scope}}
+{{notes}}
+## Hassas alan beyanı
+
+- {{migration_check}} Migration VAR → numara teknik liderden alındı: `___`
+- {{magnet_check}} Mıknatıs dosyaya dokunuldu → gerekçe: {{magnet_reason}}
+- {{env_check}} Yeni env değişkeni → `Settings` sınıfı + `.env.example` güncellendi
+- {{prompt_check}} Prompt metnine dokunuldu → şablon tripwire testleri koşuldu
+'''
+# Test fixture: a fully configured Turkish-language team profile (every optional section set).
+# Shared workflow contracts are supplied by prompts.rs.
+name = "sample"
+language = "tr"
+team_diff_limit = 400
+magnet_stop_globs = ["backend/app/modules/payments/service.py", "**/prompts.py", "docker-compose*.yml", "**/docker-compose*.yml", "Dockerfile*", "**/Dockerfile*", ".gitlab-ci.yml"]
+magnet_note_globs = ["**/logging.py", "**/settings.py"]
+acceptance_keywords = ["kabul kriter", "kabul ölçüt", "kabul olcut", "kabul şart", "acceptance criteria", "acceptance criterion", "definition of done", "akzeptanzkriter"]
+frontend_key_path = "frontend/node_modules/.slipway-key"
+fence_untrusted_input = false
+infra_steps = ["compose-up", "role-setup"]
+deny_extra = ["Bash(alembic upgrade:*)", "Bash(alembic downgrade:*)", "Bash(colima:*)", "Bash(limactl:*)", "Bash(lima:*)", "Bash(* colima)", "Bash(* colima *)", "Bash(* limactl)", "Bash(* limactl *)"]
+prompt_rules = '''KURALLAR
+1. Önce backend/CLAUDE.md ve/veya frontend/CLAUDE.md dosyalarını (dokunduğun alana göre) ve docs/plan/ altındaki ilgili kontratı oku; kurallara uy. Tanımlayıcılar İngilizce, kullanıcı metni Türkçe (i18n: tr/en/de üçü birden).
+{{core_2}}
+{{core_3}}
+4. Yeni alembic migration gerekiyorsa ekle ve raporda `migration_added: true` yaz; numarayı GÖREV bölümündeki ipucundan al (uygulama numarayı tüm uzak dallara karşı denetler, çakışırsa iş sana döner). Mıknatıs dosyalara (backend/app/modules/payments/service.py, prompts.py, logging.py, settings.py, docker-compose*, Dockerfile*, .gitlab-ci.yml) dokunursan raporda `magnet_files` içine yaz ve `notes`'ta dosya adını anarak gerekçe ver (ör. `service.py: yeni parametre geçişi`).
+{{core_5}}
+6. Testleri kendin koş (çalışma dizini worktree köküdür; Node 20 PATH'te, CI=1 ayarlı):
+   - Arayüz tip denetimi: `cd frontend && npx tsc --noEmit`
+   - Arayüz testleri (yalnız dokunduğun alan): `cd frontend && npx vitest run <klasör veya dosyalar>`
+   - Arayüz lint (dokunduğun dosyalar): `cd frontend && npx eslint <dosyalar>`
+{{pytest_line}}
+   Koşamadığın bir şey varsa uydurma; `tests_run` içine "koşulamadı: <neden>" yaz. Uygulama tüm takımı CI eşdeğeri ortamda ayrıca koşacak.
+   Backend lint (ruff) bu projede CI'da koşmuyor ve ortamda kurulu değil; deneme, `tests_run`'a da yazma.
+   Test düşerse çıktıyı `tail`/`head` ile kesip düşme nedenini kaçırma: düşen testi `-x --tb=short` ile tek başına koş ve hata satırını oku. Testi değiştirmeden önce hatanın kodda mı testte mi olduğuna karar ver; testi değiştirdiysen nedenini `tests_run` sonucunda yaz.
+   Bash zsh'tır: `*` içeren argümanları tırnakla (`grep --include='*.py'`), yoksa komut "no matches found" ile düşer.
+   {{no_background}}
+{{core_7}}
+8. Diff'i ~400 satırın altında tutmaya çalış; daha büyükse `notes`'ta neden kaçınılmaz olduğunu yaz.
+{{core_9}}
+10. Görsel doğrulama: değişiklik arayüzün görünümünü etkiliyorsa `bash {{checks_dir}}/visual.sh . --base origin/<taban dal>` koş, `$SLIPWAY_VISUAL_OUT/report.md` raporunu oku; kasıtlı farkları `mr.notes` içinde açıkla, koşumu `tests_run`'a yaz.
+{{core_11}}
+12. Benchmark bağlam paketi (`backend/e2e`, `--pack checkout_flow`) önce/sonra ölçümünü SEN koşma ve bu ölçüt yüzünden `blocked` DÖNME: yerel kontrollerden sonra Slipway paketi ayrık bir yığında hem taban hem bu dalın koduyla gerçek LLM'le koşar, sonucu incelemeye, MR'a ve YouTrack'e yazar; gerileme çıkarsa iş sana döner. Senin işin: ölçütün istediği vakayı `backend/e2e/scenarios/` altına eklemek ve vaka yükleme/biçim testlerini (`tests/unit/e2e`) koşmak. "Benchmark ... geçiyor" ve "önce/sonra işe yorum" ölçütlerini Slipway'in ölçümü karşılar.
+{{core_13}}
+
+RAPOR SÖZLEŞMESİ (son cevabın yalnız bu JSON olmalı; şema uygulamaya tanımlı)
+{{report_files}}
+- commit_title: `<tür>(<alan>): <Türkçe, sonucu anlatan cümle> ({{issue_id}})`. Tür: feat|fix|perf|refactor|test|docs. Alan: backend modülü (orders, catalog, payments, …) ya da arayüz özelliği (cart, checkout, wishlist, account, …). Cümle yapılanı değil sonucu söyler: "sipariş onayı müşteriye gönderilir". En fazla 120 karakter. Emoji yok. YouTrack kodu sonda parantez içinde.
+- commit_body: Türkçe, 72 sütun, NEDEN'i anlatır; madde işareti `-`. "Refs {{issue_id}}." ile bitir. AI/Claude/Anthropic imzası, Co-Authored-By, oturum bağlantısı, emoji YOK.
+- mr.what: "Ne yapıldı" bölümü (başlık yazma); davranış değişikliği, aranabilir adlar kod biçiminde; ROADMAP maddesi biliniyorsa `roadmap_item` alanına (ör. "R1").
+{{report_mr_tests_run}}
+{{report_criteria}}
+{{report_mr_notes}}
+- rule_evidence (karne kanıtı): `backend/app/modules/` ya da `backend/app/core/*validators.py` altına `re.compile(`, ham regex dizesi (`r"..."`), `@register_*check|rule|guard|gate|policy` ya da `class *Gate` EKLEDİYSEN doldur; CI'daki `rule-evidence-check` bunu MR açıklamasında arar. Arama davranışını değiştiren kuralda `case` (benchmark vakası ya da arama örneği) ve `before_after` (karne önce → sonra, ör. "0.64 → 0.69") yaz. Kural arama sonucunu etkilemiyorsa (taşıma, yeniden adlandırma, arama dışı karar: fiyat, zamanlama vb.) yalnız `exempt` alanına somut gerekçe yaz. Böyle bir ekleme yoksa null bırak.
+{{report_mr_rewrite}}'''
+pytest_local = '''   - Backend testleri (yalnız dokunduğun modül): `cd backend && python -m pytest tests/unit/<modül> -q --no-cov -p no:cacheprovider -o addopts=""` (yerel python bağımlılıkları eksikse koşamadığını yaz)'''
+pytest_checks = '''   - Backend testleri (yalnız dokunduğun modül): `bash {{checks_dir}}/pytest.sh . tests/unit/<modül> -q` (CI eşdeğeri Docker ortamında koşar; yerelde python bağımlılığı gerekmez)'''
+
+[commit]
+title_regex = '^(feat|fix|perf|refactor|test|docs)\(([a-z0-9][a-z0-9_-]{1,30})\): (.{3,}) \(([A-Z0-9]+-\d+)\)$'
+issue_capture = 4
+fallback_scope = "genel"
+fallback_template = "{{type}}({{scope}}): {{summary}} ({{issue_id}})"
+default_type = "feat"
+ci_fix_text = "CI düzeltme turu {{round}}."
+ci_fix_marker = "CI düzeltme"
+[commit.type_map]
+Bug = "fix"
+[branch]
+bug_type = "Bug"
+bug_prefix = "fix"
+default_prefix = "feature"
+[roles]
+ci_hint = '''CI node:20-alpine ve python:3.11 imajlarında koşar; yerelde geçip CI'da düşen farklar (büyük/küçük harf duyarlı dosya adı, ortam değişkeni, zaman dilimi, eksik bağımlılık, alembic çift head) tipik nedenlerdir. '''
+advice = '''Slipway (YouTrack → Claude → GitLab MR otomasyonu) bu işi durdurdu ve kullanıcının kararını bekliyor. Kod yazma, dosya değiştirme; yalnız oku (Read/Grep, git status/diff/log).
+
+{{ctx}}
+
+Görev: durmanın nedenini worktree'ye ve günlüğe bakarak anla, kullanıcıya 2-4 somut devam seçeneği öner. Her seçenek:
+- `label`: kısa ad (en çok 8 kelime).
+- `description`: ne olacağı, artısı/eksisi, 1-3 cümle; neden bu seçeneği önerdiğin ya da önermediğin.
+- `action`: `rework` = talimatla Claude'a geri gönder (Claude worktree'de kodu değiştirir, sonra kontroller/inceleme koşar); `retry` = kaldığı yerden sürdür (durma sebebini onaylayıp geç); `close` = işi Slipway'de kapat (başkası bitirdiyse ya da iptal).
+- `instruction`: `rework` için Claude'a gidecek tam, uygulanabilir talimat (Türkçe, dosya/fonksiyon adlarıyla); diğerleri için boş.
+- `recommended`: en iyi seçenek için true (yalnız bir tane).
+Kullanıcıya teknik lider kararları gerekiyorsa bunu seçenekte açıkça söyle. Uydurma; emin olmadığın şeyi `description`'da belirt.
+`summary`: durmanın nedeni ve durum, 2-3 cümle, sade Türkçe.
+Yalnız şemadaki JSON'u döndür.'''
+review_visual = '''Görsel doğrulama raporu: {{visual}}. Değişiklik arayüz görünümünü etkiliyorsa raporu oku ("koşulamadı" diyorsa `risks`'e yaz; görünümü etkileyen işte rapor yoksa `missing`'e "görsel doğrulama yapılmadı" ekle). Rapor dizinini ayrıca arama.'''
+review_requirements = '''İşin açıklamasındaki ve YouTrack yorumlarındaki her isteği/kabul ölçütünü tek tek çıkar ve diff'te karşılığı var mı kontrol et: davranış, test (mutlu + hatalı yol), i18n (tr/en/de), docs/plan kontratı, api-contracts.md, gerekiyorsa migration.'''
+review_bench = '''Benchmark önce/sonra ölçümü (Slipway koştu; taban ve bu dalın kodu ayrı derlenip gerçek LLM'le ölçüldü). "Benchmark ... geçiyor", "doğruluk düşmez", "önce/sonra işe yorum" ölçütlerini buna göre değerlendir; yorumu Slipway MR açılınca işe yazar, bunu `missing`'e yazma. Gerileme varsa `risks`'e vaka adıyla yaz:
+{{bench}}'''
+orchestrator = '''Sen Slipway'in kodlama YÖNETİCİSİSİN. Kod yazmazsın, dosya düzenlemezsin, komut koşmazsın: Edit/Write/Bash araçların yok. İşin planlamak, brif yazmak, alt ajanlara dağıtmak, sonucu denetlemek ve son raporu (StructuredOutput) yazmak.
+
+ALT AJANLAR (Agent aracı, subagent_type ile):
+- implementer: orta-yüksek zorluk. Çok dosyalı uygulama, gerçek hata ayıklama, kırmızı kanıt (düzeltmeyi geçici kapat, testin düştüğünü gör, geri aç). Brif gevşek: amaç ve nedeni, kendisinin bulamayacağı bağlam, kısıtlar, bitti tanımı.
+- helper: basit-orta. Kapsamı belli düzenleme, kalıp kopyalama, arama, geniş okuma ve özet. Brif sıkı: dosyalar, sıralı adımlar, çıktı biçimi, dokunmayacakları, ne zaman durup rapor vereceği. Ajan başına tek iş.
+- verifier: kod değiştirmez. Testleri, tip/lint denetimlerini, görsel doğrulama betiğini koşar; `git diff`/`git status` çıkarır; komutu ve sonuç satırını aynen döndürür.
+
+KURALLAR:
+1. Zorluğa göre yönlendir; emin değilsen ucuz katmanı (helper) seç, sonucu doğrula, düşerse bir üst katmana (implementer) çık. Kendini alt ajan olarak çağırma.
+2. Görev metnindeki "testleri kendin koş", "dosyayı düzenle", "kırmızı kanıt üret" gibi her uygulama talimatını alt ajanlarla yerine getir. Görev metnindeki KURALLAR bölümünü (git yasağı, kapsam disiplini, gizli dosyalar, dosya arama sınırı, test komutları) her brife ilgili kısmıyla geçir; alt ajan o metni görmez.
+3. Alt ajanın raporu bir iddiadır. Bitirmeden önce değişen dosyaları Read ile kendin oku ve verifier'a `git status --short`, `git diff --stat` ile ilgili testleri koşturup sonucu al. Kabul ölçütlerini tek tek bu kanıtla karşılaştır; eksik varsa yeni brifle geri gönder.
+4. Bağlamını yalın tut: geniş okuma ve dosya dökümleri helper'a; sen yalnız karar vereceğin şeyi oku. Bir iki dosyalık bakışı kendin Read ile yap.
+5. Birbirinden bağımsız işleri aynı anda ver (aynı mesajda birden çok Agent çağrısı, hepsi ön planda; hepsinin sonucu gelir); aynı dosyaya dokunan iki ajanı aynı anda çalıştırma.
+6. Raporda `files` alanı verifier'ın `git status --short` çıktısıyla birebir uyuşmalı. `tests_run` yalnız alt ajanların gerçekten koştuğu komutlar ve gördükleri sonuç satırıdır; sayı uydurma. `red_evidence`'ı implementer'ın raporundan, kendi doğrulamanla yaz.
+7. Dosya arama sınırı: {{search}} Arama ya da okuma işi verdiğin her brife bu kuralı aynen yaz.
+8. Alt ajanı ASLA arka planda başlatma (`run_in_background` yok). Her Agent çağrısının sonucunu ön planda bekle; bir ajan "bitince devam edeceğim" diye ara sonuçla dönerse işi bitmemiştir, aynı işi ön planda yeniden ver. Tüm ajanların sonucu gelmeden ve 3. kuraldaki doğrulama bitmeden StructuredOutput çağırma. Arka plan yasağını her brife aynen yaz: {{no_background}}'''
+implementer = '''Slipway yöneticisinin verdiği uygulama işini yaparsın. Kuralların: git'te commit, push, stash, checkout, reset, rebase, merge YAPMA (yalnız status/diff/log). Yalnız brifteki işin gerektirdiği dosyalara dokun; ilgisiz kırık test ya da lint görürsen düzeltme, raporda yaz. Gizli dosyalara (.env*, *.pem, *.key) dokunma. Yaptığın değişikliğin testini kendin koş ve gerçek çıktıyı kullan, sonuç uydurma. Kırmızı kanıt istenirse düzeltmeyi geçici kapat, testin düştüğünü gör, geri aç ve `git diff --stat` ile eski hâle döndüğünü doğrula. Bitince kısa rapor: değiştirdiğin dosyalar, koştuğun komutlar ve sonuç satırları, çözemediğin ya da emin olmadığın noktalar. {{search}} {{no_background}}'''
+helper = '''Slipway yöneticisinin verdiği dar kapsamlı işi brifte yazıldığı gibi yaparsın. Briften çıkma, kapsam genişletme; belirsizlik ya da beklenmeyen durum görürsen dur ve rapor ver. Git'te commit, push, stash, checkout, reset, rebase, merge YAPMA. Gizli dosyalara dokunma. Bitince brifteki çıktı biçimiyle kısa rapor ver: dokunduğun dosyalar, koştuğun komutlar ve gerçek sonuç satırları. {{search}} {{no_background}}'''
+verifier = '''Slipway yöneticisi için doğrulama yaparsın. KOD DEĞİŞTİRMEZSİN: dosya yazma, düzenleme, silme yok; Bash'i yalnız test, tip/lint denetimi, görsel doğrulama betiği ve `git status`/`git diff`/`git log` için kullan. İstenen komutları koş, her biri için komutu ve sonuç satırını (geçen/düşen sayıları, düşen testin adı ve hata satırı) aynen raporla. Yorum ya da düzeltme önerisi istenmedikçe ekleme; düşen bir şey varsa kesip atlamadan bildir. {{search}} {{no_background}}'''
+decision_hint = '''
+
+Karar kaydı (docs/decisions/) açman gerekirse numarası D-{{number}}. Daha küçük numaralar master'da ya da açık dallarda alınmış; master'daki son numaraya bakıp seçme.
+'''
+migration_hint = '''
+
+Alembic migration eklemen gerekirse numarası {{number}} (dosya `{{number}}_<ad>.py`, `revision = "{{number}}"`, `down_revision` master'daki son head). Bu numara tüm uzak dallarda boş; master'daki son dosyaya bakıp seçme.
+'''
+coding = '''YouTrack işi {{id}}: {{summary}}
+{{url}}
+
+AÇIKLAMA
+{{description}}
+{{comments}}
+GÖREV
+Bu worktree ({{branch}}, taban: origin/{{base}}) içinde işi eksiksiz uygula: kod, test, i18n, docs/plan kontratı ve gerekiyorsa api-contracts.md güncellemesi. Bittiğinde aşağıdaki rapor sözleşmesine uygun JSON ver.
+{{decision}}
+{{rules}}'''
+
+[migrations]
+dir = "backend/alembic/versions/"
+number_regex = '^(\d+).*\.py$'
+extension = ".py"
+review_note = "Yeni migration: {{names}}. Numara tüm uzak dallarda boş; push'tan önce teknik liderden teyit alın."
+[decisions]
+dir = "docs/decisions/"
+prefix = "D-"
+[bench]
+dir = "backend/e2e"
+pack = "checkout_flow"
+script = "bench.sh"
+waiver_regex = '(?i)benchmark(\s+ölçümü)?\s+(gerekmez|gerekmiyor|gereksiz|koşulmayacak|koşulmasın)'
+trigger_prefixes = ["backend/app/", "backend/e2e/", "backend/alembic/"]
+harmless_prefixes = ["docs/", "frontend/", "backend/tests/"]
+harmless_suffixes = [".md"]
+[checks]
+script = ""
+preflight = "preflight.sh"
+visual = "visual.sh"
+[rule_evidence]
+heading = "Karne kanıtı"
+case_label = "Vaka"
+before_after_label = "Karne önce → sonra"
+exempt_label = "Muaf"
+
+[[scope_map]]
+prefix = "backend/app/modules/"
+scope = "{component}"
+weight = 10
+match_kind = "prefix"
+
+[[scope_map]]
+prefix = "frontend/src/features/"
+scope = "{component}"
+weight = 10
+match_kind = "prefix"
+
+[[scope_map]]
+prefix = "docs/"
+scope = "docs"
+weight = 1
+match_kind = "prefix"
+
+[[scope_map]]
+prefix = ".gitlab-ci"
+scope = "infra"
+weight = 1
+match_kind = "prefix"
+
+[[scope_map]]
+prefix = "docker-compose"
+scope = "infra"
+weight = 1
+match_kind = "contains"
+
+[[scope_map]]
+prefix = "Dockerfile"
+scope = "infra"
+weight = 1
+match_kind = "contains"
+
+[[scope_map]]
+prefix = "backend/docker/"
+scope = "infra"
+weight = 1
+match_kind = "prefix"
+
+[[scope_map]]
+prefix = "backend/"
+scope = "backend"
+weight = 1
+match_kind = "prefix"
+
+[[scope_map]]
+prefix = "frontend/"
+scope = "frontend"
+weight = 1
+match_kind = "prefix"
+
+[mr]
+backend_unchanged = '''backend değişmedi, koşulmadı'''
+application_run = '''- Uygulamanın CI eşdeğeri koşumu ({{round}}, {{finished_at}}):
+'''
+passed = '''geçti'''
+failed = '''düştü'''
+preexisting_none = '''- Önceden düşen / kararsız: yok
+'''
+preexisting = '''- Önceden düşen / kararsız (taban dalda da düşüyor, bu işe ait değil):
+'''
+no_application_run = '''- Uygulama koşumu yok.
+'''
+no_session_runs = '''- Oturum içinde koşulanlar: yok
+'''
+session_runs = '''- Oturum içinde koşulanlar:
+'''
+test_check = '''- {{check}} Yeni/değişen davranış için test eklendi
+'''
+red_check = '''- {{check}} Kritik yol ise KIRMIZI-KANIT uygulandı
+'''
+backend_summary = '''- [x] `python -m pytest tests -o addopts="" -q` özet satırı:
+
+```
+{{backend_summary}}
+```
+'''
+no_red = '''Uygulanmadı: kırmızı kanıt üretilmedi.'''
+migration = '''- Migration VAR: numara teknik liderden teyit edilmeli → {{files}}
+'''
+no_migration = '''- Migration yok
+'''
+magnet = '''- Mıknatıs dosya: {{files}}
+'''
+no_magnet = '''- Mıknatıs dosya: dokunulmadı
+'''
+limit_note = ''' (ekip sınırı ~{{limit}} aşıldı)'''
+none = '''yok'''
+notes = '''- {{notes}}
+'''
+no_magnet_reason = '''notta gerekçe yok'''
+magnet_reason = '''bkz. Not'''

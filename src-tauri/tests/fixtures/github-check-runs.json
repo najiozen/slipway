@@ -1,0 +1,44 @@
+{
+ "total_count": 3,
+ "check_runs": [
+  {
+   "id": 7001,
+   "head_sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+   "name": "test",
+   "status": "completed",
+   "conclusion": "failure",
+   "app": {
+    "slug": "github-actions"
+   },
+   "html_url": "https://github.test/acme/shop/runs/7001",
+   "started_at": "2026-11-20T10:01:00Z",
+   "completed_at": "2026-11-20T10:30:00Z"
+  },
+  {
+   "id": 7002,
+   "head_sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+   "name": "lint",
+   "status": "completed",
+   "conclusion": "success",
+   "app": {
+    "slug": "github-actions"
+   },
+   "html_url": "https://github.test/acme/shop/runs/7002",
+   "started_at": "2026-11-20T10:01:00Z",
+   "completed_at": "2026-11-20T10:04:00Z"
+  },
+  {
+   "id": 7003,
+   "head_sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+   "name": "buildkite/pipeline",
+   "status": "in_progress",
+   "conclusion": null,
+   "app": {
+    "slug": "buildkite"
+   },
+   "html_url": "https://buildkite.test/acme/shop/builds/1",
+   "started_at": "2026-11-20T10:12:00Z",
+   "completed_at": null
+  }
+ ]
+}

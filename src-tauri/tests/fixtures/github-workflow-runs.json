@@ -1,0 +1,53 @@
+{
+ "total_count": 4,
+ "workflow_runs": [
+  {
+   "id": 9001,
+   "name": "CI",
+   "head_branch": "feature/SHOP-7-sepet",
+   "head_sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "failure",
+   "run_attempt": 1,
+   "html_url": "https://github.test/acme/shop/actions/runs/9001",
+   "updated_at": "2026-11-20T10:10:00Z"
+  },
+  {
+   "id": 9002,
+   "name": "Lint",
+   "head_branch": "feature/SHOP-7-sepet",
+   "head_sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "run_attempt": 1,
+   "html_url": "https://github.test/acme/shop/actions/runs/9002",
+   "updated_at": "2026-11-20T10:05:00Z"
+  },
+  {
+   "id": 8001,
+   "name": "CI",
+   "head_branch": "feature/SHOP-7-sepet",
+   "head_sha": "0f9e8d7c6b5a49382716051f2e3d4c5b6a798011",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "success",
+   "run_attempt": 1,
+   "html_url": "https://github.test/acme/shop/actions/runs/8001",
+   "updated_at": "2026-11-19T15:00:00Z"
+  },
+  {
+   "id": 8000,
+   "name": "Docs",
+   "head_branch": "feature/SHOP-7-sepet",
+   "head_sha": "0f9e8d7c6b5a49382716051f2e3d4c5b6a798011",
+   "event": "pull_request",
+   "status": "completed",
+   "conclusion": "skipped",
+   "run_attempt": 1,
+   "html_url": "https://github.test/acme/shop/actions/runs/8000",
+   "updated_at": "2026-11-19T14:58:00Z"
+  }
+ ]
+}

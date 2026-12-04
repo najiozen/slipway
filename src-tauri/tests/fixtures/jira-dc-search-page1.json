@@ -1,0 +1,90 @@
+{
+ "startAt": 0,
+ "maxResults": 2,
+ "total": 3,
+ "issues": [
+  {
+   "id": "20001",
+   "key": "OPS-7",
+   "fields": {
+    "summary": "Günlük yedek denetimi",
+    "description": "Düz metin açıklama\nikinci satır",
+    "project": {
+     "key": "OPS"
+    },
+    "issuetype": {
+     "name": "Task"
+    },
+    "status": {
+     "name": "Open",
+     "statusCategory": {
+      "key": "new"
+     }
+    },
+    "updated": "2026-11-18T12:00:00.000+0000",
+    "comment": {
+     "comments": [
+      {
+       "author": {
+        "name": "fixture.dev",
+        "displayName": "Fixture Dev"
+       },
+       "body": "DC yorumu",
+       "created": "2026-11-18T11:00:00.000+0000"
+      },
+      {
+       "author": {
+        "name": "gitlab",
+        "displayName": "GitLab"
+       },
+       "body": "Commit bağlandı",
+       "created": "2026-11-18T11:30:00.000+0000"
+      }
+     ]
+    },
+    "issuelinks": [
+     {
+      "id": "9",
+      "type": {
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks"
+      },
+      "inwardIssue": {
+       "key": "OPS-2",
+       "fields": {
+        "status": {
+         "name": "Open",
+         "statusCategory": {
+          "key": "new"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "20002",
+   "key": "OPS-8",
+   "fields": {
+    "summary": "Disk uyarısı",
+    "description": null,
+    "project": {
+     "key": "OPS"
+    },
+    "issuetype": {
+     "name": "Bug"
+    },
+    "status": {
+     "name": "In Progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "updated": "2026-11-18T13:00:00.000+0000"
+   }
+  }
+ ]
+}

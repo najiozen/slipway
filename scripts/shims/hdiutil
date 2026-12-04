@@ -1,0 +1,12 @@
+#!/bin/bash
+# Tauri's bundle_dmg.sh retries `hdiutil detach` only when it exits with 16 (volume busy).
+# Newer macOS releases return a different code in the same situation, so the script gives up on the first try.
+# This wrapper retries detach until the volume is free and passes every other command through unchanged.
+if [[ "$1" != "detach" ]]; then exec /usr/bin/hdiutil "$@"; fi
+for attempt in 1 2 3 4 5 6 7 8; do
+	/usr/bin/hdiutil "$@" && exit 0
+	code=$?
+	echo "hdiutil detach failed (code $code), attempt $attempt/8; waiting..." >&2
+	sleep $(( attempt < 4 ? attempt * 2 : 8 ))
+done
+exit "$code"

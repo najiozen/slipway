@@ -1,0 +1,245 @@
+[
+ {
+  "number": 41,
+  "html_url": "https://github.test/acme/shop/pull/41",
+  "state": "open",
+  "title": "feat(sepet): indirim (SHOP-7)",
+  "body": "Açıklama",
+  "draft": false,
+  "merged": false,
+  "merged_at": null,
+  "mergeable": true,
+  "mergeable_state": "clean",
+  "head": {
+   "ref": "feature/SHOP-7-sepet",
+   "sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678",
+   "repo": {
+    "full_name": "acme/shop"
+   }
+  },
+  "base": {
+   "ref": "main",
+   "sha": "0f9e8d7c6b5a49382716051f2e3d4c5b6a798011"
+  },
+  "updated_at": "2026-11-20T11:00:00Z",
+  "user": {
+   "login": "slipway-bot"
+  }
+ },
+ {
+  "number": 42,
+  "html_url": "https://github.test/acme/shop/pull/42",
+  "state": "open",
+  "title": "fix(odeme): kur yuvarlama (SHOP-8)",
+  "body": "Açıklama",
+  "draft": false,
+  "merged": false,
+  "merged_at": null,
+  "mergeable": false,
+  "mergeable_state": "dirty",
+  "head": {
+   "ref": "fix/SHOP-8-kur",
+   "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+   "repo": {
+    "full_name": "acme/shop"
+   }
+  },
+  "base": {
+   "ref": "main",
+   "sha": "0f9e8d7c6b5a49382716051f2e3d4c5b6a798011"
+  },
+  "updated_at": "2026-11-20T12:00:00Z",
+  "user": {
+   "login": "slipway-bot"
+  }
+ },
+ {
+  "number": 43,
+  "html_url": "https://github.test/acme/shop/pull/43",
+  "state": "open",
+  "title": "SHOP-9: stok uyarısı",
+  "body": null,
+  "draft": false,
+  "merged": false,
+  "merged_at": null,
+  "mergeable": true,
+  "mergeable_state": "blocked",
+  "head": {
+   "ref": "feature/SHOP-9-stok",
+   "sha": "cccccccccccccccccccccccccccccccccccccccc",
+   "repo": {
+    "full_name": "acme/shop"
+   }
+  },
+  "base": {
+   "ref": "main",
+   "sha": "0f9e8d7c6b5a49382716051f2e3d4c5b6a798011"
+  },
+  "updated_at": "2026-11-20T13:00:00Z",
+  "user": {
+   "login": "slipway-bot"
+  }
+ },
+ {
+  "number": 44,
+  "html_url": "https://github.test/acme/shop/pull/44",
+  "state": "open",
+  "title": "feat(arama): filtre (SHOP-10)",
+  "body": "Açıklama",
+  "draft": false,
+  "merged": false,
+  "merged_at": null,
+  "mergeable": true,
+  "mergeable_state": "behind",
+  "head": {
+   "ref": "feature/SHOP-10-filtre",
+   "sha": "dddddddddddddddddddddddddddddddddddddddd",
+   "repo": {
+    "full_name": "acme/shop"
+   }
+  },
+  "base": {
+   "ref": "main",
+   "sha": "0f9e8d7c6b5a49382716051f2e3d4c5b6a798011"
+  },
+  "updated_at": "2026-11-20T14:00:00Z",
+  "user": {
+   "login": "slipway-bot"
+  }
+ },
+ {
+  "number": 45,
+  "html_url": "https://github.test/acme/shop/pull/45",
+  "state": "open",
+  "title": "chore: bağımlılık güncelle (SHOP-11)",
+  "body": "Açıklama",
+  "draft": false,
+  "merged": false,
+  "merged_at": null,
+  "mergeable": true,
+  "mergeable_state": "unstable",
+  "head": {
+   "ref": "chore/SHOP-11-deps",
+   "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+   "repo": {
+    "full_name": "acme/shop"
+   }
+  },
+  "base": {
+   "ref": "main",
+   "sha": "0f9e8d7c6b5a49382716051f2e3d4c5b6a798011"
+  },
+  "updated_at": "2026-11-20T15:00:00Z",
+  "user": {
+   "login": "slipway-bot"
+  }
+ },
+ {
+  "number": 46,
+  "html_url": "https://github.test/acme/shop/pull/46",
+  "state": "open",
+  "title": "feat(profil): avatar (SHOP-14)",
+  "body": "Açıklama",
+  "draft": false,
+  "merged": false,
+  "merged_at": null,
+  "mergeable": null,
+  "mergeable_state": "unknown",
+  "head": {
+   "ref": "feature/SHOP-14-avatar",
+   "sha": "ffffffffffffffffffffffffffffffffffffffff",
+   "repo": {
+    "full_name": "acme/shop"
+   }
+  },
+  "base": {
+   "ref": "main",
+   "sha": "0f9e8d7c6b5a49382716051f2e3d4c5b6a798011"
+  },
+  "updated_at": "2026-11-20T16:00:00Z",
+  "user": {
+   "login": "slipway-bot"
+  }
+ },
+ {
+  "number": 47,
+  "html_url": "https://github.test/acme/shop/pull/47",
+  "state": "open",
+  "title": "feat(profil): adres (SHOP-15)",
+  "body": "Açıklama",
+  "draft": false,
+  "merged": false,
+  "merged_at": null,
+  "mergeable": true,
+  "mergeable_state": "unknown",
+  "head": {
+   "ref": "feature/SHOP-15-adres",
+   "sha": "1111111111111111111111111111111111111111",
+   "repo": {
+    "full_name": "acme/shop"
+   }
+  },
+  "base": {
+   "ref": "main",
+   "sha": "0f9e8d7c6b5a49382716051f2e3d4c5b6a798011"
+  },
+  "updated_at": "2026-11-20T17:00:00Z",
+  "user": {
+   "login": "slipway-bot"
+  }
+ },
+ {
+  "number": 48,
+  "html_url": "https://github.test/acme/shop/pull/48",
+  "state": "closed",
+  "title": "feat(rapor): aylık özet (SHOP-12)",
+  "body": "Açıklama",
+  "draft": false,
+  "merged": true,
+  "merged_at": "2026-11-18T09:00:00Z",
+  "mergeable": true,
+  "mergeable_state": "unknown",
+  "head": {
+   "ref": "feature/SHOP-12-rapor",
+   "sha": "2222222222222222222222222222222222222222",
+   "repo": {
+    "full_name": "acme/shop"
+   }
+  },
+  "base": {
+   "ref": "main",
+   "sha": "0f9e8d7c6b5a49382716051f2e3d4c5b6a798011"
+  },
+  "updated_at": "2026-11-20T18:00:00Z",
+  "user": {
+   "login": "slipway-bot"
+  }
+ },
+ {
+  "number": 49,
+  "html_url": "https://github.test/acme/shop/pull/49",
+  "state": "closed",
+  "title": "SHOP-13 deneme",
+  "body": "Açıklama",
+  "draft": false,
+  "merged": false,
+  "merged_at": null,
+  "mergeable": null,
+  "mergeable_state": "unknown",
+  "head": {
+   "ref": "deneme/SHOP-13",
+   "sha": "3333333333333333333333333333333333333333",
+   "repo": {
+    "full_name": "acme/shop"
+   }
+  },
+  "base": {
+   "ref": "main",
+   "sha": "0f9e8d7c6b5a49382716051f2e3d4c5b6a798011"
+  },
+  "updated_at": "2026-11-20T19:00:00Z",
+  "user": {
+   "login": "slipway-bot"
+  }
+ }
+]

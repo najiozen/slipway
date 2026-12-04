@@ -1,0 +1,7 @@
+["Bug","Boş katalog açılır.","catalog"] => "fix(catalog): Boş katalog açılır (ABC-102)"
+["Feature","  Ürün   bağlantısı paylaşılır.  ","catalog"] => "feat(catalog): Ürün bağlantısı paylaşılır (ABC-102)"
+["bug","Küçük harfli tür",""] => "feat(genel): Küçük harfli tür (ABC-102)"
+["Task","Ürün bağlantısı seçilen grupla paylaşılır, yetkisiz erişim engellenir; ayrıntılar ayrıca açıklanır","cart"] => "feat(cart): Ürün bağlantısı seçilen grupla paylaşılır, yetkisiz erişim engellenir (ABC-102)"
+["Feature","Bu başlık tek bir cümlede yetmiş karakteri aşarak kelime sınırında ve bağlaç bırakmadan kısaltılır","payments"] => "feat(payments): Bu başlık tek bir cümlede yetmiş karakteri aşarak kelime sınırında (ABC-102)"
+["Bug","",""] => "fix(genel):  (ABC-102)"
+["Feature","Ş",""] => "feat(genel): Ş (ABC-102)"

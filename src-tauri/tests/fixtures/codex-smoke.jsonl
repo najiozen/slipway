@@ -1,0 +1,7 @@
+{"type":"thread.started","thread_id":"01a1f2fa-026f-7183-9fbe-463ded24728b"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll run the command exactly as requested."}}
+{"type":"item.started","item":{"id":"item_1","type":"command_execution","command":"/bin/zsh -lc 'ls . .'","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_1","type":"command_execution","command":"/bin/zsh -lc 'ls . .'","aggregated_output":".:\nlast.json\nschema.json\n\n.:\nlast.json\nschema.json\n","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"{\"ok\":true,\"summary\":\"smoke\"}"}}
+{"type":"turn.completed","usage":{"input_tokens":31461,"cached_input_tokens":15616,"cache_write_input_tokens":0,"output_tokens":64,"reasoning_output_tokens":0}}

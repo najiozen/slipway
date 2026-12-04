@@ -1,0 +1,122 @@
+[
+  {
+    "reason": "runner_system_failure",
+    "infra": true
+  },
+  {
+    "reason": "stuck_or_timeout_failure",
+    "infra": true
+  },
+  {
+    "reason": "scheduler_failure",
+    "infra": true
+  },
+  {
+    "reason": "data_integrity_failure",
+    "infra": true
+  },
+  {
+    "reason": "api_failure",
+    "infra": true
+  },
+  {
+    "reason": "unknown_failure",
+    "infra": true
+  },
+  {
+    "reason": "job_execution_timeout",
+    "infra": true
+  },
+  {
+    "reason": "stuck_pending_no_matching_runners",
+    "infra": true
+  },
+  {
+    "reason": "stuck_pending_with_matching_runners",
+    "infra": true
+  },
+  {
+    "reason": "no_updates_running",
+    "infra": true
+  },
+  {
+    "reason": "no_updates_canceling",
+    "infra": true
+  },
+  {
+    "reason": "server_timeout_running",
+    "infra": true
+  },
+  {
+    "reason": "server_timeout_canceling",
+    "infra": true
+  },
+  {
+    "reason": "job_execution_server_timeout",
+    "infra": true
+  },
+  {
+    "reason": "runner_interrupted",
+    "infra": true
+  },
+  {
+    "reason": "runner_external_dependency_failure",
+    "infra": true
+  },
+  {
+    "reason": "stale_schedule",
+    "infra": true
+  },
+  {
+    "reason": "job_router_failure",
+    "infra": true
+  },
+  {
+    "reason": "  runner_system_failure\n",
+    "infra": true
+  },
+  {
+    "reason": "",
+    "infra": false
+  },
+  {
+    "reason": "script_failure",
+    "infra": false
+  },
+  {
+    "reason": "missing_dependency_failure",
+    "infra": false
+  },
+  {
+    "reason": "runner_unsupported",
+    "infra": false
+  },
+  {
+    "reason": "runner_configuration_error",
+    "infra": false
+  },
+  {
+    "reason": "no_matching_runner",
+    "infra": false
+  },
+  {
+    "reason": "ci_quota_exceeded",
+    "infra": false
+  },
+  {
+    "reason": "user_blocked",
+    "infra": false
+  },
+  {
+    "reason": "builds_disabled",
+    "infra": false
+  },
+  {
+    "reason": "future_unknown_reason",
+    "infra": false
+  },
+  {
+    "reason": "RUNNER_SYSTEM_FAILURE",
+    "infra": false
+  }
+]

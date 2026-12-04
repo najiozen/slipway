@@ -1,0 +1,26 @@
+## Summary
+
+Opening an empty catalog shows a descriptive error.
+
+## Changes
+
+Empty-data behaviour now matches the API contract.
+
+## Testing
+
+- No application check run.
+- Session tests:
+  - `npm test -- catalog` → 4 passed
+
+Issue: https://youtrack.example.test/issue/ABC-201
+=== empty catalog ===
+## Summary
+
+## Changes
+
+## Testing
+
+- No application check run.
+- Session tests: none
+
+Issue: https://youtrack.example.test/issue/ABC-202

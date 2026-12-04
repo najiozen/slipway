@@ -1,0 +1,58 @@
+## Karne kanıtı
+
+- Vaka: sharing_denied
+- Karne önce → sonra: recall@10 0.64 → 0.69
+
+## Ne yapıldı
+
+Paylaşım izinleri kalıcılaştırılır; `sharing_guard` isteme izin bilgisini ekler.
+
+YouTrack: https://youtrack.example.test/issue/ABC-103
+
+## Kabul ölçütleri
+
+| # | Ölçüt | Durum | Kanıt |
+|---|---|---|---|
+| 1 | Boş veri / açıklayıcı hata verir | karşılandı | `empty_catalog` testi geçti. Yetkisiz istek de denetlendi. |
+
+## Test kanıtı
+
+- Uygulamanın CI eşdeğeri koşumu (local-1, 2026-11-20T09:04:00Z):
+  - frontend-types: tsc: 0 errors
+  - frontend-test: 4 passed
+  - backend-unit: 24 passed, 1 skipped in 2.40s
+  - frontend-lint: 0 errors
+- Önceden düşen / kararsız (taban dalda da düşüyor, bu işe ait değil):
+  - `tests/unit/legacy/test_clock.py` test_tick (pre-existing)
+- Oturum içinde koşulanlar:
+  - `cd frontend && npx vitest run src/features/catalog` → Test Files  1 passed (1) · Tests  4 passed (4)
+- [x] Yeni/değişen davranış için test eklendi
+- [x] Kritik yol ise KIRMIZI-KANIT uygulandı
+- [x] `python -m pytest tests -o addopts="" -q` özet satırı:
+
+```
+24 passed, 1 skipped in 2.40s
+```
+
+## Kırmızı kanıt
+
+`empty_catalog` düzeltme kapalıyken düştü; geri açılınca 4 test geçti.
+
+## Not
+
+- Hedef dal: `main`
+- Migration VAR: numara teknik liderden teyit edilmeli → backend/alembic/versions/042_sharing.py
+- Mıknatıs dosya: backend/app/modules/payments/service.py, backend/app/modules/payments/prompts.py
+- Diff boyutu: 451 satır (ekip sınırı ~400 aşıldı)
+- Yeni env değişkeni: SHARING_ENABLED, SHARING_TTL
+- Kapsam dışı: yok
+- service.py: izin bilgisi geçirilir.
+  prompts.py: izin açıklaması eklenir.
+  Migration 042; Settings ve .env.example güncellendi.
+
+## Hassas alan beyanı
+
+- [x] Migration VAR → numara teknik liderden alındı: `___`
+- [x] Mıknatıs dosyaya dokunuldu → gerekçe: bkz. Not
+- [x] Yeni env değişkeni → `Settings` sınıfı + `.env.example` güncellendi
+- [x] Prompt metnine dokunuldu → şablon tripwire testleri koşuldu

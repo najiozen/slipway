@@ -1,0 +1,45 @@
+{
+ "expand": "transitions",
+ "transitions": [
+  {
+   "id": "11",
+   "name": "Başla",
+   "to": {
+    "name": "In Progress",
+    "statusCategory": {
+     "key": "indeterminate"
+    }
+   }
+  },
+  {
+   "id": "21",
+   "name": "İncelemeye gönder",
+   "to": {
+    "name": "In Review",
+    "statusCategory": {
+     "key": "indeterminate"
+    }
+   }
+  },
+  {
+   "id": "31",
+   "name": "Bitir",
+   "to": {
+    "name": "Closed",
+    "statusCategory": {
+     "key": "done"
+    }
+   }
+  },
+  {
+   "id": "41",
+   "name": "Geri al",
+   "to": {
+    "name": "Backlog",
+    "statusCategory": {
+     "key": "new"
+    }
+   }
+  }
+ ]
+}

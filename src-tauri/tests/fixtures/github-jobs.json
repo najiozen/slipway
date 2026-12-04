@@ -1,0 +1,55 @@
+{
+ "total_count": 5,
+ "jobs": [
+  {
+   "id": 5100,
+   "run_id": 9001,
+   "name": "build",
+   "workflow_name": "CI",
+   "status": "completed",
+   "conclusion": "success",
+   "html_url": "https://github.test/acme/shop/actions/runs/9001/job/5100",
+   "head_sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+  },
+  {
+   "id": 5101,
+   "run_id": 9001,
+   "name": "test",
+   "workflow_name": "CI",
+   "status": "completed",
+   "conclusion": "failure",
+   "html_url": "https://github.test/acme/shop/actions/runs/9001/job/5101",
+   "head_sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+  },
+  {
+   "id": 5102,
+   "run_id": 9001,
+   "name": "e2e",
+   "workflow_name": "CI",
+   "status": "completed",
+   "conclusion": "failure",
+   "html_url": "https://github.test/acme/shop/actions/runs/9001/job/5102",
+   "head_sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+  },
+  {
+   "id": 5103,
+   "run_id": 9001,
+   "name": "integration",
+   "workflow_name": "CI",
+   "status": "completed",
+   "conclusion": "timed_out",
+   "html_url": "https://github.test/acme/shop/actions/runs/9001/job/5103",
+   "head_sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+  },
+  {
+   "id": 5104,
+   "run_id": 9001,
+   "name": "deploy-preview",
+   "workflow_name": "CI",
+   "status": "completed",
+   "conclusion": "failure",
+   "html_url": "https://github.test/acme/shop/actions/runs/9001/job/5104",
+   "head_sha": "a1b2c3d4e5f60718293a4b5c6d7e8f9012345678"
+  }
+ ]
+}

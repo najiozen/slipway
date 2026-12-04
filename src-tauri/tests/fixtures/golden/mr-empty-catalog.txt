@@ -1,0 +1,35 @@
+## Ne yapıldı
+
+YouTrack: https://youtrack.example.test/issue/ABC-104
+
+## Test kanıtı
+
+- Uygulama koşumu yok.
+- Oturum içinde koşulanlar: yok
+- [ ] Yeni/değişen davranış için test eklendi
+- [ ] Kritik yol ise KIRMIZI-KANIT uygulandı
+- [x] `python -m pytest tests -o addopts="" -q` özet satırı:
+
+```
+backend değişmedi, koşulmadı
+```
+
+## Kırmızı kanıt
+
+Uygulanmadı: kırmızı kanıt üretilmedi.
+
+## Not
+
+- Hedef dal: `main`
+- Migration yok
+- Mıknatıs dosya: dokunulmadı
+- Diff boyutu: 0 satır
+- Yeni env değişkeni: yok
+- Kapsam dışı: yok
+
+## Hassas alan beyanı
+
+- [ ] Migration VAR → numara teknik liderden alındı: `___`
+- [ ] Mıknatıs dosyaya dokunuldu → gerekçe: -
+- [ ] Yeni env değişkeni → `Settings` sınıfı + `.env.example` güncellendi
+- [ ] Prompt metnine dokunuldu → şablon tripwire testleri koşuldu

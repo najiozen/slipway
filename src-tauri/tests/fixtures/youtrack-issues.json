@@ -1,0 +1,317 @@
+[
+  {
+    "id": "2-101",
+    "idReadable": "ABC-101",
+    "summary": "Boş katalog açıldığında hata mesajı gösterilir",
+    "description": "Boş veri kümesinde panonun kapanmasını önle.\nKabul ölçütü: açıklayıcı hata gösterilir.",
+    "project": {
+      "shortName": "ABC"
+    },
+    "updated": 1795166000000,
+    "customFields": [
+      {
+        "name": "Type",
+        "value": {
+          "name": "Bug"
+        }
+      },
+      {
+        "name": "State",
+        "value": {
+          "name": "Open"
+        }
+      },
+      {
+        "name": "Priority",
+        "value": {
+          "name": "Normal"
+        }
+      },
+      {
+        "name": "Assignee",
+        "value": [
+          {
+            "login": "fixture-author"
+          }
+        ]
+      }
+    ],
+    "comments": [
+      {
+        "id": "c2",
+        "text": "  Paylaşım yalnız seçilen gruba açık olsun.\nAnonim erişim 403 dönmeli.  ",
+        "created": 1795165320000,
+        "deleted": false,
+        "author": {
+          "login": "fixture-reviewer"
+        }
+      },
+      {
+        "id": "c1",
+        "text": "Kabul ölçütü: ürün bağlantısı kopyalanabilir.",
+        "created": 1795165200000,
+        "deleted": false,
+        "author": {
+          "login": "fixture-author"
+        }
+      },
+      {
+        "id": "c3",
+        "text": "Eski kapsam",
+        "created": 1795165500000,
+        "deleted": true,
+        "author": {
+          "login": "fixture-author"
+        }
+      },
+      {
+        "id": "c4",
+        "text": "  \n ",
+        "created": 1795165600000,
+        "deleted": false,
+        "author": {
+          "login": "fixture-author"
+        }
+      },
+      {
+        "id": "c5",
+        "text": "main dalına birleştirildi",
+        "created": 1795165700000,
+        "author": {
+          "login": "gitlab"
+        }
+      },
+      {
+        "id": "c6",
+        "text": "Merge request açıldı: https://gitlab.example.test/demo/app/-/merge_requests/21",
+        "created": 1795165800000,
+        "author": {
+          "login": "fixture-bot"
+        }
+      },
+      {
+        "id": "c7",
+        "text": "recall@10 0.64 → 0.69\nÖlçüm Slipway'in ayrık benchmark yığınında koşuldu",
+        "created": 1795165900000,
+        "author": {
+          "login": "fixture-bot"
+        }
+      },
+      {
+        "id": "c8",
+        "text": "Eş zamanlı ilk not",
+        "created": 1795166000000,
+        "author": {
+          "login": "fixture-author"
+        }
+      },
+      {
+        "id": "c9",
+        "text": "Eş zamanlı ikinci not",
+        "created": 1795166000000,
+        "author": {
+          "login": "fixture-reviewer"
+        }
+      }
+    ],
+    "links": [
+      {
+        "direction": "OUTWARD",
+        "linkType": {
+          "name": "Depend",
+          "sourceToTarget": "depends on",
+          "targetToSource": "is required for"
+        },
+        "issues": [
+          {
+            "idReadable": "ABC-90",
+            "resolved": null
+          },
+          {
+            "idReadable": "ABC-91",
+            "resolved": 1795100000000
+          }
+        ]
+      },
+      {
+        "direction": "INWARD",
+        "linkType": {
+          "name": "Depend",
+          "sourceToTarget": "is required for",
+          "targetToSource": "DEPENDS ON"
+        },
+        "issues": [
+          {
+            "idReadable": "ABC-90",
+            "resolved": null
+          },
+          {
+            "idReadable": "ABC-92",
+            "resolved": null
+          }
+        ]
+      },
+      {
+        "direction": "OUTWARD",
+        "linkType": {
+          "name": "Depend",
+          "sourceToTarget": "is required for",
+          "targetToSource": "depends on"
+        },
+        "issues": [
+          {
+            "idReadable": "ABC-93",
+            "resolved": null
+          }
+        ]
+      },
+      {
+        "direction": "BOTH",
+        "linkType": {
+          "name": "Relates",
+          "sourceToTarget": "relates to"
+        },
+        "issues": [
+          {
+            "idReadable": "ABC-94",
+            "resolved": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2-102",
+    "idReadable": "ABC-102",
+    "summary": "Ürün bağlantısı grupla paylaşılır",
+    "description": "Ürün sayfasına paylaşım eylemi ekle.\nKabul ölçütleri:\n- Bağlantı kopyalanır.\n- Yetkisiz erişim 403 döner.",
+    "project": {
+      "shortName": "ABC"
+    },
+    "updated": 1795166000000,
+    "customFields": [
+      {
+        "name": "Type",
+        "value": {
+          "name": "Feature"
+        }
+      },
+      {
+        "name": "State",
+        "value": {
+          "name": "Open"
+        }
+      },
+      {
+        "name": "Priority",
+        "value": {
+          "name": "Normal"
+        }
+      },
+      {
+        "name": "Assignee",
+        "value": [
+          {
+            "login": "fixture-author"
+          }
+        ]
+      }
+    ],
+    "comments": [],
+    "links": []
+  },
+  {
+    "id": "2-103",
+    "idReadable": "ABC-103",
+    "summary": "Paylaşım izinleri migration ile saklanır",
+    "description": "İzin kaydını kalıcılaştır; hassas yapılandırma ve istem metnini güncelle.",
+    "project": {
+      "shortName": "ABC"
+    },
+    "updated": 1795166000000,
+    "customFields": [
+      {
+        "name": "Type",
+        "value": {
+          "name": "Feature"
+        }
+      },
+      {
+        "name": "State",
+        "value": {
+          "name": "Open"
+        }
+      },
+      {
+        "name": "Priority",
+        "value": {
+          "name": "Normal"
+        }
+      },
+      {
+        "name": "Assignee",
+        "value": [
+          {
+            "login": "fixture-author"
+          }
+        ]
+      }
+    ],
+    "comments": [],
+    "links": []
+  },
+  {
+    "idReadable": "ABC-104",
+    "summary": null,
+    "description": null,
+    "project": null,
+    "customFields": [
+      {
+        "name": "Type",
+        "value": null
+      },
+      {
+        "name": "State",
+        "value": {
+          "name": "Testing"
+        }
+      }
+    ],
+    "updated": null,
+    "comments": null,
+    "links": null
+  },
+  {
+    "idReadable": "../invalid",
+    "summary": "Geçersiz iş kimliği",
+    "customFields": []
+  },
+  {
+    "idReadable": "ABC-105",
+    "summary": "Sıra dışı alanlar",
+    "customFields": [
+      {
+        "name": "Type",
+        "value": {
+          "name": "bug"
+        }
+      },
+      {
+        "name": "Type",
+        "value": {
+          "name": "Bug"
+        }
+      },
+      {
+        "name": "State",
+        "value": "Open"
+      },
+      {
+        "name": "Priority",
+        "value": {
+          "localizedName": "Normal"
+        }
+      }
+    ]
+  }
+]

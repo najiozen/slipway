@@ -1,0 +1,31 @@
+{
+ "issues": [
+  {
+   "id": "10003",
+   "key": "SHOP-14",
+   "fields": {
+    "summary": "Alt görev",
+    "description": null,
+    "project": {
+     "key": "SHOP"
+    },
+    "issuetype": {
+     "name": "Sub-task"
+    },
+    "status": {
+     "name": "In Progress",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "updated": "2026-11-22T08:00:00.000+0000"
+   }
+  },
+  {
+   "id": "10004",
+   "key": "bozuk anahtar",
+   "fields": {}
+  }
+ ],
+ "isLast": true
+}

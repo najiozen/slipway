@@ -1,0 +1,42 @@
+[
+  {
+    "job_id": 501,
+    "trace": "\u001b[0KRunning with gitlab-runner 18.0.0\n$ python -m pytest tests/unit/catalog -q\nFAILED tests/unit/catalog/test_share.py::test_access - AssertionError: expected 403\n1 failed, 24 passed in 2.40s\nERROR: Job failed: exit code 1\n",
+    "infra": false
+  },
+  {
+    "job_id": 502,
+    "trace": "Preparing the docker executor\nERROR: Job failed (system failure): runner unavailable\n",
+    "infra": true
+  },
+  {
+    "job_id": 506,
+    "trace": "Preparing the docker executor\nERROR: Preparation failed: cannot connect to Docker daemon\n",
+    "infra": true
+  },
+  {
+    "job_id": 508,
+    "trace": "$ echo \"docker timeout is a test input\"\ncontract mismatch at line 14\nERROR: Job failed: exit code 1\n",
+    "infra": false
+  },
+  {
+    "job_id": 512,
+    "trace": "",
+    "infra": false
+  },
+  {
+    "job_id": 513,
+    "trace": "ERROR: Job failed: execution took longer than 15m0s seconds\n",
+    "infra": true
+  },
+  {
+    "job_id": 514,
+    "trace": "ERROR: Job failed: failed to pull image example.test/demo/test:stable\n",
+    "infra": true
+  },
+  {
+    "job_id": 515,
+    "trace": "There has been a timeout failure or the job got stuck\n",
+    "infra": true
+  }
+]

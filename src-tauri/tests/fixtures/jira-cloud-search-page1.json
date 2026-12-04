@@ -1,0 +1,419 @@
+{
+ "issues": [
+  {
+   "id": "10001",
+   "key": "SHOP-12",
+   "fields": {
+    "summary": "Sepet boşken ödeme düğmesi gizlenir",
+    "description": {
+     "type": "doc",
+     "version": 1,
+     "content": [
+      {
+       "type": "heading",
+       "attrs": {
+        "level": 2
+       },
+       "content": [
+        {
+         "type": "text",
+         "text": "Kabul ölçütü"
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "Boş sepette "
+        },
+        {
+         "type": "text",
+         "text": "Öde",
+         "marks": [
+          {
+           "type": "code"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": " düğmesi görünmez."
+        },
+        {
+         "type": "hardBreak"
+        },
+        {
+         "type": "text",
+         "text": "Ayrıntı: "
+        },
+        {
+         "type": "text",
+         "text": "tasarım",
+         "marks": [
+          {
+           "type": "link",
+           "attrs": {
+            "href": "https://design.example/sepet"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "bulletList",
+       "content": [
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "content": [
+            {
+             "type": "text",
+             "text": "masaüstü"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "listItem",
+         "content": [
+          {
+           "type": "paragraph",
+           "content": [
+            {
+             "type": "text",
+             "text": "mobil"
+            }
+           ]
+          },
+          {
+           "type": "bulletList",
+           "content": [
+            {
+             "type": "listItem",
+             "content": [
+              {
+               "type": "paragraph",
+               "content": [
+                {
+                 "type": "text",
+                 "text": "küçük ekran"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "codeBlock",
+       "attrs": {
+        "language": "ts"
+       },
+       "content": [
+        {
+         "type": "text",
+         "text": "if (cart.empty) hide();"
+        }
+       ]
+      },
+      {
+       "type": "panel",
+       "attrs": {
+        "panelType": "info"
+       },
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "Panel notu"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "project": {
+     "key": "SHOP",
+     "name": "Mağaza"
+    },
+    "issuetype": {
+     "name": "Bug"
+    },
+    "status": {
+     "name": "To Do",
+     "statusCategory": {
+      "key": "new",
+      "name": "To Do"
+     }
+    },
+    "updated": "2026-11-20T10:15:30.000+0300",
+    "comment": {
+     "comments": [
+      {
+       "author": {
+        "accountId": "acc-2",
+        "displayName": "Fixture Reviewer"
+       },
+       "created": "2026-11-20T09:00:00.000+0300",
+       "body": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+         {
+          "type": "paragraph",
+          "content": [
+           {
+            "type": "text",
+            "text": "Mobilde de "
+           },
+           {
+            "type": "text",
+            "text": "denensin",
+            "marks": [
+             {
+              "type": "strong"
+             }
+            ]
+           },
+           {
+            "type": "text",
+            "text": "."
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "author": {
+        "accountId": "acc-1",
+        "displayName": "Fixture Author"
+       },
+       "created": "2026-11-19T09:00:00.000+0300",
+       "body": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+         {
+          "type": "paragraph",
+          "content": [
+           {
+            "type": "text",
+            "text": "Kapsam yalnız web."
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "author": {
+        "accountId": "acc-bot",
+        "displayName": "Slipway Bot"
+       },
+       "created": "2026-11-20T09:30:00.000+0300",
+       "body": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+         {
+          "type": "paragraph",
+          "content": [
+           {
+            "type": "text",
+            "text": "Merge request açıldı: "
+           },
+           {
+            "type": "text",
+            "text": "https://git.example/mr/1",
+            "marks": [
+             {
+              "type": "link",
+              "attrs": {
+               "href": "https://git.example/mr/1"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "author": {
+        "accountId": "acc-1",
+        "displayName": "Fixture Author"
+       },
+       "created": "2026-11-20T09:40:00.000+0300",
+       "body": {
+        "type": "doc",
+        "version": 1,
+        "content": []
+       }
+      }
+     ],
+     "maxResults": 4,
+     "total": 4,
+     "startAt": 0
+    },
+    "issuelinks": [
+     {
+      "id": "1",
+      "type": {
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks"
+      },
+      "inwardIssue": {
+       "key": "SHOP-3",
+       "fields": {
+        "status": {
+         "name": "In Progress",
+         "statusCategory": {
+          "key": "indeterminate"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": "2",
+      "type": {
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks"
+      },
+      "inwardIssue": {
+       "key": "SHOP-4",
+       "fields": {
+        "status": {
+         "name": "Done",
+         "statusCategory": {
+          "key": "done"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": "3",
+      "type": {
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks"
+      },
+      "outwardIssue": {
+       "key": "SHOP-20",
+       "fields": {
+        "status": {
+         "name": "To Do",
+         "statusCategory": {
+          "key": "new"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": "4",
+      "type": {
+       "name": "Dependency",
+       "inward": "is depended on by",
+       "outward": "depends on"
+      },
+      "outwardIssue": {
+       "key": "SHOP-5",
+       "fields": {
+        "status": {
+         "name": "To Do",
+         "statusCategory": {
+          "key": "new"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": "5",
+      "type": {
+       "name": "Dependency",
+       "inward": "is depended on by",
+       "outward": "depends on"
+      },
+      "inwardIssue": {
+       "key": "SHOP-6",
+       "fields": {
+        "status": {
+         "name": "To Do",
+         "statusCategory": {
+          "key": "new"
+         }
+        }
+       }
+      }
+     },
+     {
+      "id": "6",
+      "type": {
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks"
+      },
+      "inwardIssue": {
+       "key": "SHOP-3",
+       "fields": {
+        "status": {
+         "name": "In Progress",
+         "statusCategory": {
+          "key": "indeterminate"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "10002",
+   "key": "SHOP-13",
+   "fields": {
+    "summary": "Ürün listesine filtre",
+    "description": null,
+    "project": {
+     "key": "SHOP"
+    },
+    "issuetype": {
+     "name": "Story"
+    },
+    "status": {
+     "name": "In Review",
+     "statusCategory": {
+      "key": "indeterminate"
+     }
+    },
+    "updated": "2026-11-21T08:00:00.000+0000",
+    "comment": {
+     "comments": []
+    },
+    "issuelinks": []
+   }
+  }
+ ],
+ "nextPageToken": "sayfa-2",
+ "isLast": false
+}

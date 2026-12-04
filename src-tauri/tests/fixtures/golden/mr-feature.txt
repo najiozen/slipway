@@ -1,0 +1,47 @@
+## Ne yapıldı
+
+Ürün bağlantısı seçilen grupla paylaşılır.
+
+ROADMAP: G42
+
+YouTrack: https://youtrack.example.test/issue/ABC-102
+
+## Kabul ölçütleri
+
+| # | Ölçüt | Durum | Kanıt |
+|---|---|---|---|
+| 1 | Boş veri / açıklayıcı hata verir | karşılandı | `empty_catalog` testi geçti. Yetkisiz istek de denetlendi. |
+| 2 | Canlı bildirim teslim edilir | ertelendi | Canlı servis bu kapsamda yok; yerelde sözleşme testi geçti. |
+
+## Test kanıtı
+
+- Uygulama koşumu yok.
+- Oturum içinde koşulanlar:
+  - `cd frontend && npx vitest run src/features/catalog` → Test Files  1 passed (1) · Tests  4 passed (4)
+- [x] Yeni/değişen davranış için test eklendi
+- [ ] Kritik yol ise KIRMIZI-KANIT uygulandı
+- [x] `python -m pytest tests -o addopts="" -q` özet satırı:
+
+```
+backend değişmedi, koşulmadı
+```
+
+## Kırmızı kanıt
+
+Uygulanmadı: kırmızı kanıt üretilmedi.
+
+## Not
+
+- Hedef dal: `release/demo`
+- Migration yok
+- Mıknatıs dosya: dokunulmadı
+- Diff boyutu: 120 satır
+- Yeni env değişkeni: yok
+- Kapsam dışı: E-posta bildirimi; Toplu paylaşım
+
+## Hassas alan beyanı
+
+- [ ] Migration VAR → numara teknik liderden alındı: `___`
+- [ ] Mıknatıs dosyaya dokunuldu → gerekçe: -
+- [ ] Yeni env değişkeni → `Settings` sınıfı + `.env.example` güncellendi
+- [ ] Prompt metnine dokunuldu → şablon tripwire testleri koşuldu
