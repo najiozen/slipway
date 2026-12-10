@@ -689,7 +689,7 @@ root.addEventListener('change', event => {
   root.querySelectorAll<HTMLElement>(`[data-kind-group="${select.dataset.kindSelect}"]`).forEach(panel => {
     panel.hidden = panel.dataset.kind !== select.value;
     // Gizli paneldeki aynı adlı alanlar doğrulamaya ve kayda katılmaz.
-    panel.querySelectorAll<HTMLInputElement>('input, select, textarea').forEach(field => { field.disabled = panel.hidden; });
+    panel.querySelectorAll<HTMLInputElement>('input, select, textarea').forEach(field => { field.disabled = Boolean(panel.hidden); });
   });
 });
 
