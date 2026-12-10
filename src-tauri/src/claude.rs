@@ -3,7 +3,7 @@
 use crate::agent::{AgentOutcome, AgentRun};
 use crate::model::{ClaudeUsage, Config};
 use crate::rules::{self, broad_scan_denies, claude_oauth_token, is_test_wait_call, parse_claude_usage, TEST_WAIT_TIMEOUT_MARK};
-#[cfg(test)]
+#[cfg(all(test, unix))]
 use crate::rules::ProcRow;
 use serde_json::Value;
 use std::path::{Path, PathBuf};
@@ -12,7 +12,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use tokio::io::{AsyncBufReadExt, BufReader};
 use tokio::process::Command;
 use tokio::time::{timeout, Duration};
-#[cfg(test)]
+#[cfg(all(test, unix))]
 use tokio::time::sleep;
 
 // Eski çağıranlar ve değişmeden kalan testler için uyumluluk dışa aktarımları.
@@ -22,7 +22,7 @@ pub use crate::agent::{AgentOutcome as ClaudeOutcome, AgentRun as ClaudeRun, Ses
 pub use crate::agent::process::{agent_env_key_allowed, inherited_agent_env, job_env, visual_env_path};
 pub(crate) use crate::agent::process::set_script_env;
 use crate::agent::process::{set_agent_env, teardown_claude_stack, ProcessTree, SNAPSHOT_EVERY};
-#[cfg(test)]
+#[cfg(all(test, unix))]
 use crate::agent::process::{ps_rows, TERM_GRACE};
 
 pub const DENY_LIST: &[&str] = &[

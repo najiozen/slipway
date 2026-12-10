@@ -5109,7 +5109,8 @@ mod cleanup_fs_tests {
         fs::create_dir_all(&dir).unwrap();
         let path = dir.join(name);
         fs::write(&path, contents).unwrap();
-        fs::File::open(path).unwrap().set_modified(std::time::UNIX_EPOCH + Duration::from_secs(modified)).unwrap();
+        // Windows dosya zamanını değiştirmek için yazma (FILE_WRITE_ATTRIBUTES) izniyle açılmış tutamaç ister.
+        fs::OpenOptions::new().write(true).open(path).unwrap().set_modified(std::time::UNIX_EPOCH + Duration::from_secs(modified)).unwrap();
     }
 
     const CODEX_USAGE: &str = r#"{"type":"event_msg","payload":{"type":"token_count","rate_limits":{"primary":{"used_percent":24,"window_minutes":300},"secondary":{"used_percent":19,"window_minutes":10080}}}}"#;

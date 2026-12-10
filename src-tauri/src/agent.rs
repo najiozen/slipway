@@ -133,7 +133,7 @@ fn falls_back_to_claude(config: &Config, error: &str) -> bool { config.agent.fal
 fn tag_limit(error: String, backend: BackendId) -> String {
     if rules::is_usage_limit_error(&error) { registry::tag_limit(error, backend) } else { error }
 }
-#[cfg(test)]
+#[cfg(all(test, unix))]
 use process::has_uncommitted_changes;
 #[cfg(test)]
 use crate::claude::ClaudeRun;

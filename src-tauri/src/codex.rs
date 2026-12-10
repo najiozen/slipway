@@ -167,6 +167,7 @@ struct OutputFiles { dir: PathBuf, schema: Option<PathBuf>, last: PathBuf }
 impl OutputFiles {
     fn new(schema: Option<&str>) -> Result<Self, String> {
         let dir = std::env::temp_dir().join(format!("slipway-codex-{}", uuid::Uuid::new_v4()));
+        #[cfg_attr(not(unix), allow(unused_mut))]
         let mut builder = fs::DirBuilder::new();
         #[cfg(unix)]
         { use std::os::unix::fs::DirBuilderExt; builder.mode(0o700); }
@@ -343,6 +344,8 @@ mod tests {
     fn run() -> ClaudeRun {
         ClaudeRun { label: "coding".into(), issue_id: "ABC-1".into(), prompt: "task".into(), session: SessionMode::New("local-uuid".into()), max_turns: 20, timeout: Duration::from_secs(5), tools: ToolProfile::Coding, schema: Some(crate::prompts::REPORT_SCHEMA) }
     }
+    /// Ürün kodu yolu `Path::join` ile kurar; Windows'ta ayırıcı `\` olur.
+    fn checks(root: &str) -> String { Path::new(root).join(".slipway-checks").to_string_lossy().into_owned() }
     fn option(args: &[String], key: &str) -> Option<String> {
         args.windows(2).find(|w| w[0] == key).map(|w| w[1].clone())
     }
@@ -353,7 +356,7 @@ mod tests {
         let args = codex_args(&run(), &config, Path::new("/worktrees with spaces/ABC-1"), Some(Path::new("/tmp/schema.json")), Path::new("/tmp/out.json")).unwrap();
         assert_eq!(args[0], "exec");
         assert_eq!(option(&args, "-C").as_deref(), Some("/worktrees with spaces/ABC-1"));
-        assert_eq!(option(&args, "--add-dir").as_deref(), Some("/worktrees with spaces/.slipway-checks"));
+        assert_eq!(option(&args, "--add-dir").as_deref(), Some(checks("/worktrees with spaces").as_str()));
         assert_eq!(args.iter().filter(|a| *a == "--add-dir").count(), 1, "kök ve kardeş worktree'ler yazılabilir olmamalı");
         assert_eq!(option(&args, "--output-schema").as_deref(), Some("/tmp/schema.json"));
         assert_eq!(option(&args, "-o").as_deref(), Some("/tmp/out.json"));
@@ -391,7 +394,7 @@ mod tests {
     #[test]
     fn add_dir_is_only_checks_state_and_needs_workspace_root() {
         let args = codex_args(&run(), &{ let mut c = Config::default(); c.workspace.workspace_root = "/w/".into(); c }, Path::new("/w/job"), None, Path::new("/tmp/out")).unwrap();
-        assert_eq!(option(&args, "--add-dir").as_deref(), Some("/w/.slipway-checks"));
+        assert_eq!(option(&args, "--add-dir").as_deref(), Some(checks("/w").as_str()));
         assert!(!args.iter().any(|a| a == "/w" || a == "/w/"));
         let args = codex_args(&run(), &Config::default(), Path::new("/w/job"), None, Path::new("/tmp/out")).unwrap();
         assert!(!args.iter().any(|a| a == "--add-dir"));
@@ -404,7 +407,7 @@ mod tests {
         assert_eq!(effective_sandbox(&run(), &config).unwrap(), ("workspace-write", true));
         let args = codex_args(&run(), &config, Path::new("/w/job"), None, Path::new("/tmp/out")).unwrap();
         assert_eq!(option(&args, "--sandbox").as_deref(), Some("workspace-write"));
-        assert_eq!(option(&args, "--add-dir").as_deref(), Some("/w/.slipway-checks"));
+        assert_eq!(option(&args, "--add-dir").as_deref(), Some(checks("/w").as_str()));
         assert_eq!(effective_sandbox(&run(), &Config::default()).unwrap(), ("workspace-write", false));
         let review = ClaudeRun { tools: ToolProfile::ReadOnly, ..run() };
         assert_eq!(effective_sandbox(&review, &config).unwrap(), ("read-only", false));

@@ -1,0 +1,2 @@
+# Test fixtures are compared byte-for-byte (golden files) or parsed as-is; never convert line endings on checkout.
+src-tauri/tests/fixtures/** -text
