@@ -15,8 +15,39 @@
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg" alt="Platforms: macOS, Windows, Linux">
 </p>
 
+<p align="center">
+  <a href="docs/screenshots/runs.webp"><img src="docs/screenshots/runs.webp" width="100%" alt="Slipway Runs screen: a list of jobs that are queued, being coded, watched in CI, stopped, awaiting approval or ready to merge, and the details of a bug fix with its merge request, running pipeline and local check results"></a>
+</p>
+
 Slipway is built with Tauri 2 (Rust core, TypeScript interface). It runs on your machine, works in your local
 repository with the agent CLI you already use, and talks to your issue tracker and code host with your own tokens.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/issues.webp"><img src="docs/screenshots/issues.webp" alt="Issues screen with counters, assigned issues grouped by status, and the selected issue with its description, target branch and Start issue button"></a>
+      <br>Assigned issues, grouped by whether they can start or are in review.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/profile-approval.webp"><img src="docs/screenshots/profile-approval.webp" alt="Issues screen with a banner asking to approve a changed project profile, listing the scripts to run and the extra agent denies, with an Approve profile button"></a>
+      <br>A new or changed repository profile stops jobs until you approve its scripts and extra denies.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/setup-wizard.webp"><img src="docs/screenshots/setup-wizard.webp" alt="Setup wizard, code host step: repository path, GitLab address, token and reviewers, with two passed connection checks"></a>
+      <br>The setup wizard reads the code host from the repository's origin and tests the connection.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/settings.webp"><img src="docs/screenshots/settings.webp" alt="Settings screen with the Local work and Automation cards: repository and worktree paths, agent, sandbox status, check script, round limits and diff line limit"></a>
+      <br>Settings for the repository, coding agent, check script and round limits.
+    </td>
+  </tr>
+</table>
+
+The screenshots use fictional data.
 
 ## Features
 
